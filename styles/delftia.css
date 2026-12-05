@@ -1,0 +1,634 @@
+/* ==========================================================================
+   Delftia Background Chapter — Simplified LSC 170 Workbook Stylesheet
+   Matches go.ncsu.edu/lsc170 (ccgoller.github.io/lsc170workbook):
+   - Solid #FFFFFF light / #171A1D & #24292E dark surfaces (zero gradients)
+   - Wolfpack crimson (#B8191F / #FF9B9F), charcoal (#4A4A4A / #CBD1D7),
+     and warm gold (#8A6410 / #E3B13B / #F2C45C) accents
+   - WCAG 2.1 AA/AAA contrast, visible dual-ring :focus-visible, reduced motion
+   ========================================================================== */
+
+.dlf-page {
+  --dlf-bg: #ffffff;
+  --dlf-surface: #ffffff;
+  --dlf-surface-alt: #f8f9fa;
+  --dlf-border: #4a4a4a;
+  --dlf-border-subtle: #c8d0d8;
+  --dlf-ink: #24272b;
+  --dlf-heading: #4a4a4a;
+  --dlf-muted: #54595f;
+  --dlf-crimson: #b8191f;
+  --dlf-crimson-soft: #fbe9ea;
+  --dlf-gold: #8a6410;
+  --dlf-gold-text: #664600;
+  --dlf-gold-accent: #e3b13b;
+  --dlf-gold-soft: #fdf6e2;
+  --dlf-ok: #176334;
+  --dlf-ok-soft: #eaf6ed;
+  --dlf-track: #e9ecef;
+  color: var(--dlf-ink);
+}
+
+body.quarto-dark .dlf-page,
+[data-bs-theme="dark"] .dlf-page {
+  --dlf-bg: #171a1d;
+  --dlf-surface: #24292e;
+  --dlf-surface-alt: #1d2227;
+  --dlf-border: #cbd1d7;
+  --dlf-border-subtle: #4a525a;
+  --dlf-ink: #f1f3f5;
+  --dlf-heading: #ffffff;
+  --dlf-muted: #c2c9d1;
+  --dlf-crimson: #ff9b9f;
+  --dlf-crimson-soft: #3a1f22;
+  --dlf-gold: #f2c45c;
+  --dlf-gold-text: #ffd466;
+  --dlf-gold-accent: #e3b13b;
+  --dlf-gold-soft: #362c14;
+  --dlf-ok: #91e2a8;
+  --dlf-ok-soft: #163322;
+  --dlf-track: #373e45;
+}
+
+.dlf-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* ==========================================================================
+   1. Sticky Top Reading Progress Bar (sits cleanly beneath #quarto-header)
+   ========================================================================== */
+.dlf-reading-progress {
+  position: fixed;
+  top: var(--dlf-header-bottom, 0px);
+  left: 0;
+  width: 100%;
+  height: 7px;
+  z-index: 1025;
+  background-color: var(--dlf-track);
+  border-bottom: 1px solid var(--dlf-border-subtle);
+}
+
+.dlf-reading-progress-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--dlf-crimson);
+  transition: width 0.12s linear;
+}
+
+/* ==========================================================================
+   2. Workbook-Aligned Fallback Classes (.create-step, .quiz-q, .takeaways)
+   ========================================================================== */
+.dlf-page .create-step {
+  background-color: var(--dlf-surface);
+  border: 2px solid var(--dlf-border);
+  border-left: 6px solid var(--dlf-crimson);
+  border-radius: 12px;
+  padding: 0.85rem 1.2rem;
+  margin: 1rem 0;
+}
+
+.dlf-page .create-step h3,
+.dlf-page .create-step .h3 {
+  color: var(--dlf-crimson);
+  margin-top: 0;
+  font-size: 1.18rem;
+}
+
+.dlf-page .quiz-q {
+  background-color: var(--dlf-surface);
+  border: 2px dashed var(--dlf-crimson);
+  border-radius: 10px;
+  padding: 0.9rem 1.1rem;
+  margin: 1.1rem 0;
+  min-width: 0;
+}
+
+.dlf-page .quiz-legend {
+  font-size: 1rem;
+  font-weight: 700;
+  float: none;
+  width: auto;
+  padding: 0 0.35rem;
+  margin-bottom: 0.45rem;
+  color: var(--dlf-ink);
+}
+
+.dlf-page .quiz-legend p {
+  display: inline;
+  margin: 0;
+}
+
+.dlf-page .quiz-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 0.4rem 0.3rem;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--dlf-ink);
+}
+
+.dlf-page .quiz-option:hover {
+  background-color: var(--dlf-surface-alt);
+}
+
+.dlf-page .quiz-option input {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.25rem;
+  flex-shrink: 0;
+  accent-color: var(--dlf-crimson);
+}
+
+.dlf-page .quiz-feedback {
+  font-weight: 600;
+  margin-top: 0.55rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 6px;
+  background-color: var(--dlf-surface);
+  border: 2px solid currentColor;
+  line-height: 1.55;
+}
+
+.dlf-page .quiz-feedback p {
+  display: inline;
+  margin: 0;
+}
+
+.dlf-page .quiz-feedback:empty {
+  display: none;
+}
+
+.dlf-page .quiz-feedback.ok {
+  color: var(--dlf-ok);
+}
+
+.dlf-page .quiz-feedback.no {
+  color: var(--dlf-crimson);
+}
+
+.dlf-page .takeaways {
+  background-color: var(--dlf-surface);
+  border: 2px solid var(--dlf-border);
+  border-left: 8px solid var(--dlf-gold-accent);
+  border-radius: 8px;
+  padding: 0.7rem 1.15rem;
+  margin: 1.5rem 0;
+}
+
+.dlf-page .takeaways h3,
+.dlf-page .takeaways .h3 {
+  margin-top: 0.25rem;
+  font-size: 1.2rem;
+}
+
+/* ==========================================================================
+   3. Chapter To-Do Checklist & Visual Progress Bar
+   ========================================================================== */
+.dlf-todo-progress-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.65rem;
+  margin-bottom: 0.35rem;
+}
+
+.dlf-todo-status {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--dlf-ink);
+}
+
+.dlf-todo-bar-track {
+  width: 100%;
+  height: 12px;
+  background-color: var(--dlf-track);
+  border: 1px solid var(--dlf-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.dlf-todo-bar-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--dlf-crimson);
+  transition: width 0.2s ease;
+}
+
+/* ==========================================================================
+   4. Clean Workbook Cards & Buttons
+   ========================================================================== */
+.dlf-box {
+  background-color: var(--dlf-surface);
+  border: 2px solid var(--dlf-border);
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem;
+  margin: 1.2rem 0;
+}
+
+.dlf-box-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.dlf-box-header h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--dlf-crimson);
+}
+
+.dlf-hint-text {
+  font-size: 0.85rem;
+  color: var(--dlf-muted);
+}
+
+.dlf-btn,
+.dlf-pill-btn {
+  appearance: none;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 0.42rem 0.85rem;
+  border-radius: 8px;
+  border: 2px solid var(--dlf-border);
+  background-color: var(--dlf-surface);
+  color: var(--dlf-ink);
+  cursor: pointer;
+}
+
+.dlf-pill-btn {
+  border-radius: 999px;
+  font-size: 0.84rem;
+  padding: 0.35rem 0.8rem;
+}
+
+.dlf-btn:hover:not(:disabled),
+.dlf-pill-btn:hover:not(:disabled) {
+  border-color: var(--dlf-crimson);
+  background-color: var(--dlf-crimson-soft);
+}
+
+.dlf-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dlf-btn.is-primary,
+.dlf-pill-btn.is-active {
+  background-color: var(--dlf-crimson);
+  border-color: var(--dlf-crimson);
+  color: #ffffff;
+}
+
+body.quarto-dark .dlf-btn.is-primary,
+[data-bs-theme="dark"] .dlf-btn.is-primary,
+body.quarto-dark .dlf-pill-btn.is-active,
+[data-bs-theme="dark"] .dlf-pill-btn.is-active {
+  color: #171a1d;
+}
+
+.dlf-btn-link {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--dlf-border-subtle);
+  border-radius: 6px;
+  padding: 0.2rem 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--dlf-muted);
+  cursor: pointer;
+}
+
+.dlf-btn-link:hover {
+  border-color: var(--dlf-crimson);
+  color: var(--dlf-crimson);
+}
+
+/* ==========================================================================
+   5. Interactive Cell Blueprint
+   ========================================================================== */
+.dlf-anatomy-svg {
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+  display: block;
+  margin: 0 auto 0.75rem auto;
+  border-radius: 8px;
+  border: 1px solid var(--dlf-border-subtle);
+  background-color: var(--dlf-surface-alt);
+}
+
+.dlf-hotspot {
+  cursor: pointer;
+}
+
+.dlf-hotspot:hover circle.dlf-pulse-ring,
+.dlf-hotspot.is-active circle.dlf-pulse-ring {
+  stroke: var(--dlf-crimson);
+  stroke-width: 2.6;
+  opacity: 1;
+}
+
+.dlf-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+}
+
+.dlf-readout {
+  background-color: var(--dlf-surface-alt);
+  border: 1px solid var(--dlf-border-subtle);
+  border-left: 5px solid var(--dlf-crimson);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.dlf-readout p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   6. Streamlined Discovery Timeline
+   ========================================================================== */
+.dlf-tl-rail-wrap {
+  position: relative;
+  margin: 0.5rem 0 1rem 0;
+  overflow-x: auto;
+  padding-bottom: 0.35rem;
+}
+
+.dlf-timeline-track {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(86px, 1fr));
+  gap: 0.35rem;
+  min-width: 680px;
+}
+
+.dlf-timeline-step {
+  appearance: none;
+  background-color: var(--dlf-surface-alt);
+  border: 2px solid var(--dlf-border-subtle);
+  border-radius: 8px;
+  padding: 0.45rem 0.35rem;
+  text-align: center;
+  cursor: pointer;
+  color: var(--dlf-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.dlf-timeline-step:hover {
+  border-color: var(--dlf-crimson);
+}
+
+.dlf-timeline-step.is-past {
+  border-color: var(--dlf-gold);
+}
+
+.dlf-timeline-step.is-active {
+  background-color: var(--dlf-crimson);
+  border-color: var(--dlf-crimson);
+  color: #ffffff;
+}
+
+body.quarto-dark .dlf-timeline-step.is-active,
+[data-bs-theme="dark"] .dlf-timeline-step.is-active {
+  color: #171a1d;
+}
+
+.dlf-timeline-year {
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.dlf-timeline-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.dlf-timeline-panel {
+  background-color: var(--dlf-surface-alt);
+  border: 1px solid var(--dlf-border-subtle);
+  border-left: 5px solid var(--dlf-crimson);
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+}
+
+.dlf-timeline-panel h4 {
+  margin-top: 0;
+  margin-bottom: 0.4rem;
+  color: var(--dlf-crimson);
+  font-size: 1.05rem;
+}
+
+.dlf-timeline-panel p:last-child {
+  margin-bottom: 0;
+}
+
+.dlf-tl-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+}
+
+.dlf-tl-counter {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--dlf-muted);
+}
+
+/* ==========================================================================
+   7. Filterable Six-Species Grid
+   ========================================================================== */
+.dlf-species-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  gap: 0.9rem;
+  margin-top: 0.75rem;
+}
+
+.dlf-species-card {
+  background-color: var(--dlf-surface);
+  border: 2px solid var(--dlf-border);
+  border-top: 5px solid var(--dlf-crimson);
+  border-radius: 10px;
+  padding: 0.9rem 1rem;
+}
+
+.dlf-species-card h4 {
+  margin: 0.35rem 0 0.2rem 0;
+  font-size: 1.05rem;
+  color: var(--dlf-crimson);
+}
+
+.dlf-species-meta {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--dlf-muted);
+  margin-bottom: 0.5rem;
+}
+
+.dlf-species-card ul {
+  margin: 0.4rem 0 0 0;
+  padding-left: 1.15rem;
+  font-size: 0.92rem;
+}
+
+.dlf-tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background-color: var(--dlf-surface-alt);
+  border: 1px solid var(--dlf-border);
+  color: var(--dlf-ink);
+  margin-right: 0.25rem;
+}
+
+.dlf-tag-focus {
+  background-color: var(--dlf-gold-soft);
+  border-color: var(--dlf-gold);
+  color: var(--dlf-gold-text);
+}
+
+/* ==========================================================================
+   8. Virtual Gold Biomineralization Lab
+   ========================================================================== */
+.dlf-sim-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(280px, 1.35fr);
+  gap: 1.1rem;
+  align-items: start;
+}
+
+@media (max-width: 767.98px) {
+  .dlf-sim-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dlf-fieldset {
+  border: 1px solid var(--dlf-border-subtle);
+  border-radius: 8px;
+  padding: 0.7rem 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.dlf-fieldset legend {
+  font-size: 0.88rem;
+  font-weight: 700;
+  float: none;
+  width: auto;
+  padding: 0 0.3rem;
+  margin-bottom: 0.35rem;
+}
+
+.dlf-choice-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.dlf-choice-btn {
+  text-align: left;
+  width: 100%;
+}
+
+.dlf-range {
+  width: 100%;
+  accent-color: var(--dlf-crimson);
+  margin: 0.35rem 0;
+}
+
+.dlf-canvas-wrap {
+  border: 1px solid var(--dlf-border-subtle);
+  border-radius: 8px;
+  padding: 0.5rem;
+  background-color: var(--dlf-surface-alt);
+}
+
+#dlf-gold-canvas {
+  width: 100%;
+  height: 210px;
+  display: block;
+  border-radius: 6px;
+}
+
+.dlf-canvas-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+  color: var(--dlf-ink);
+  margin-top: 0.45rem;
+}
+
+.dlf-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 0.3rem;
+  vertical-align: middle;
+}
+
+.dlf-metrics-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin: 0.65rem 0;
+}
+
+.dlf-metric-box {
+  background-color: var(--dlf-surface-alt);
+  border: 1px solid var(--dlf-border-subtle);
+  border-radius: 6px;
+  padding: 0.45rem 0.55rem;
+  text-align: center;
+}
+
+.dlf-metric-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--dlf-muted);
+}
+
+.dlf-metric-val {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--dlf-ink);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dlf-reading-progress-fill,
+  .dlf-todo-bar-fill {
+    transition: none !important;
+  }
+}

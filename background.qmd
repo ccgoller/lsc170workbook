@@ -1,8 +1,605 @@
-# Background on *Delftia* {.unnumbered}
+---
+title: "Background on *Delftia*"
+format:
+  html:
+    toc-depth: 3
+    css: styles/delftia.css
+    include-after-body:
+      text: |
+        <script src="scripts/delftia-interactive.js"></script>
+---
 
-*Delftia* are Gram-negative, aerobic, rod-shaped bacteria first isolated from soil. *D. acidovorans* was reclassified from *Comamonas* into its own genus in 1999 [@wen1999], and *D. tsuruhatensis* was described from activated sludge in Japan in 2003 [@shigematsu2003]. Species have properties relevant to gold precipitation, metal biosorption, and, in strain TC1, suppression of parasite development in insect vectors.
+::: {.dlf-page}
 
-- **Section 1:** TC1 was isolated from *Anopheles stephensi* mosquitoes unable to sustain *Plasmodium falciparum*, and secretes the small molecule harmane that inhibits parasite development [@huang2023].
-- **Section 2:** TC1 colonizes the midgut of *Phlebotomus duboscqi* sand flies and affects the development of *Leishmania major* [@cecilio2025].
+::: {.content-visible when-format="html"}
+```{=html}
+<!-- Sticky top reading progress bar (positioned right below #quarto-header) -->
+<div class="dlf-reading-progress" id="dlf-reading-progress" role="progressbar" aria-label="Chapter reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <div class="dlf-reading-progress-fill" id="dlf-reading-progress-fill"></div>
+</div>
+```
+:::
 
-Full citations are in the [References](references.qmd).
+## Chapter overview {#sec-overview}
+
+*Delftia* are Gram-negative, aerobic, rod-shaped bacteria found in soil, freshwater, plant roots, wastewater sludge, and insect midguts [@wen1999; @shigematsu2003; @bhat2022]. Across six recognized species, members of this genus precipitate dissolved gold into solid nanoparticles [@johnston2013], break down synthetic pollutants [@hoffmann2003; @shigematsu2003], store biodegradable bioplastics [@loo2007; @chen2012], and—in ***Delftia tsuruhatensis* strain TC1**—suppress malaria and *Leishmania* parasites inside insect vectors [@huang2023; @cecilio2025].
+
+::: {.callout-tip}
+### How to use this chapter
+Work through each section in order before starting [Module 1](module-1.qmd) or [Section 2](sandfly-intro.qmd). Check off items in the to-do list below—your progress and notes are saved automatically in this browser.
+:::
+
+## Learning objectives {#sec-objectives}
+
+By the end of this chapter, you should be able to:
+
+- Connect *Delftia tsuruhatensis* strain TC1 to the wider genus *Delftia* and to the **C.R.E.A.T.E.** method [@hoskins2011].
+- Explain how molecular sequencing ([16S rRNA](appendix-methods.qmd#m-16s) and comparative genomics) reshaped *Delftia* classification and revealed an open pan-genome [@wen1999; @bhat2022].
+- Compare extracellular gold detoxification via **delftibactin** [@johnston2013] with parasite suppression in mosquitoes via **harmane** [@huang2023] and in sand flies via **midgut dysbiosis** [@cecilio2025].
+- Weigh *Delftia*'s biotechnology benefits against rare opportunistic clinical infections and aminoglycoside resistance [@bilgin2015].
+
+::: {.content-visible when-format="html"}
+## Chapter to-do list {#sec-todo}
+
+```{=html}
+<fieldset class="quiz-q" aria-describedby="dlf-todo-status">
+  <legend class="quiz-legend">Track your progress</legend>
+  <label class="quiz-option" for="todo-1">
+    <input type="checkbox" class="dlf-todo-cb" id="todo-1" data-todo-key="dlf-todo-cell">
+    <span>Explore the <em>Delftia</em> cell blueprint and LSC 170 workbook links</span>
+  </label>
+  <label class="quiz-option" for="todo-2">
+    <input type="checkbox" class="dlf-todo-cb" id="todo-2" data-todo-key="dlf-todo-timeline">
+    <span>Step through the discovery and taxonomy timeline (1926–2025)</span>
+  </label>
+  <label class="quiz-option" for="todo-3">
+    <input type="checkbox" class="dlf-todo-cb" id="todo-3" data-todo-key="dlf-todo-species">
+    <span>Compare the six recognized <em>Delftia</em> species across habitats</span>
+  </label>
+  <label class="quiz-option" for="todo-4">
+    <input type="checkbox" class="dlf-todo-cb" id="todo-4" data-todo-key="dlf-todo-gold">
+    <span>Test wild-type vs. &Delta;<em>del</em> mutant survival in the virtual gold lab</span>
+  </label>
+  <label class="quiz-option" for="todo-5">
+    <input type="checkbox" class="dlf-todo-cb" id="todo-5" data-todo-key="dlf-todo-quiz">
+    <span>Complete the self-check questions and C.R.E.A.T.E. reflection notes</span>
+  </label>
+  <div class="dlf-todo-progress-row">
+    <span class="dlf-todo-status" id="dlf-todo-status" role="status" aria-live="polite" aria-atomic="true">0 of 5 complete (0%)</span>
+    <button type="button" class="dlf-btn-link" id="dlf-todo-reset">Reset progress</button>
+  </div>
+  <div class="dlf-todo-bar-track" id="dlf-todo-bar" role="progressbar" aria-labelledby="dlf-todo-status" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="dlf-todo-bar-fill" id="dlf-todo-bar-fill"></div>
+  </div>
+</fieldset>
+```
+:::
+
+<details>
+<summary>New to microbiology? Expand for a quick primer &amp; key terms</summary>
+
+- **Bacterium (Prokaryote):** A single-celled organism (~0.5–5 µm long) whose DNA sits in a **nucleoid** rather than a membrane-enclosed nucleus. *Delftia* cells are **Gram-negative**, meaning a thin peptidoglycan cell wall sits between an inner cytoplasmic membrane and a protective outer membrane [@wen1999; @smith2005].
+- **Symbiont:** A microbe living in close association with a host. *D. tsuruhatensis* TC1 lives harmlessly inside mosquito and sand fly midguts while blocking human parasites [@huang2023; @cecilio2025].
+- **Harmane:** A hydrophobic $\beta$-carboline alkaloid secreted by *D. tsuruhatensis* TC1 that inhibits early *Plasmodium* development in mosquitoes via gut ingestion or cuticular contact [@huang2023].
+- **Metallophore & Biomineralization:** A secreted small molecule that binds metal ions. *D. acidovorans* builds **delftibactin** using a non-ribosomal peptide synthetase / polyketide synthase (**NRPS–PKS**) assembly line to reduce toxic dissolved $\text{Au}^{3+}$ into solid $\text{Au}^0$ nanoparticles [@johnston2013].
+- **Open Pan-Genome:** The combined gene pool across all strains of a taxon. Sequencing additional *Delftia* isolates keeps uncovering new accessory genes acquired by horizontal gene transfer [@bhat2022].
+- **Opportunistic Pathogen:** An environmental microbe that rarely causes disease in healthy people, but can infect hospitalized or immunocompromised hosts—and occasionally immunocompetent patients [@bilgin2015].
+
+</details>
+
+## Why *Delftia* matters in LSC 170 {#sec-lsc170}
+
+In **LSC 170: Microbial Superheroes**, each module uses the **C.R.E.A.T.E.** method (*Consider, Read, Elucidate hypotheses, Analyze and interpret the data, Think of the next Experiment*) to read primary research articles [@hoskins2011]. Both halves of the workbook follow the naturally occurring, non-genetically modified bacterium ***Delftia tsuruhatensis* strain TC1**:
+
+### Section 1: *Delftia* and Malaria {.create-step}
+
+TC1 was isolated from an *Anopheles stephensi* mosquito colony unable to sustain *Plasmodium falciparum* infection. TC1 stably populates the mosquito midgut without reducing mosquito survival and secretes the small molecule **harmane**, blocking early parasite development when ingested or absorbed across the mosquito cuticle—a strategy tested in contained field studies in Burkina Faso [@huang2023]. Start with [Module 1](module-1.qmd).
+
+### Section 2: *Delftia* and *Leishmania* {.create-step}
+
+TC1 also colonizes the midgut of *Phlebotomus duboscqi* sand flies and disrupts the development and transmission of *Leishmania major* to mice. Unlike in mosquitoes, this protection is not driven by harmane alone; instead, TC1 colonization indirectly impairs *Leishmania* by inducing **sand fly midgut dysbiosis** [@cecilio2025]. Start with the [Section 2 overview](sandfly-intro.qmd).
+
+::: {.content-visible when-format="html"}
+::: {.dlf-box}
+::: {.dlf-box-header}
+### Interactive cell blueprint: genus *Delftia*
+[Select a structure below to inspect its function]{.dlf-hint-text}
+:::
+
+```{=html}
+<svg class="dlf-anatomy-svg" viewBox="0 0 480 235" role="img" aria-label="Diagram of a rod-shaped Delftia cell with polar flagella and internal PHB granules secreting small molecules such as delftibactin to precipitate dissolved Au3+ into extracellular Au0 gold nanoparticles">
+  <g aria-hidden="true">
+    <circle cx="56" cy="44" r="5.5" fill="#b8191f" stroke="#4a4a4a" stroke-width="1.2"/>
+    <text x="68" y="48" fill="var(--dlf-ink)" font-size="11.5" font-weight="700" font-family="monospace">Au³⁺</text>
+    <circle cx="392" cy="44" r="5.5" fill="#b8191f" stroke="#4a4a4a" stroke-width="1.2"/>
+    <text x="404" y="48" fill="var(--dlf-ink)" font-size="11.5" font-weight="700" font-family="monospace">Au³⁺</text>
+    <circle cx="426" cy="190" r="5.5" fill="#b8191f" stroke="#4a4a4a" stroke-width="1.2"/>
+    <text x="364" y="212" fill="var(--dlf-ink)" font-size="11.5" font-weight="700" font-family="monospace">Toxic Au³⁺</text>
+  </g>
+  <ellipse cx="262" cy="122" rx="140" ry="78" fill="none" stroke="var(--dlf-border)" stroke-width="1.5" stroke-dasharray="6 5" aria-hidden="true"/>
+  <g class="dlf-hotspot" data-anatomy-target="flagella" aria-hidden="true">
+    <path d="M 162 114 Q 128 96 100 116 T 42 108" fill="none" stroke="var(--dlf-border)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M 162 128 Q 122 146 92 128 T 36 140" fill="none" stroke="var(--dlf-border)" stroke-width="2.5" stroke-linecap="round"/>
+    <circle class="dlf-pulse-ring" cx="95" cy="122" r="15" fill="none" stroke="var(--dlf-border)" stroke-width="1.5" opacity="0.75"/>
+    <text x="86" y="164" fill="var(--dlf-ink)" font-size="11.5" font-weight="700" text-anchor="middle">Flagella</text>
+  </g>
+  <g class="dlf-hotspot" data-anatomy-target="envelope" aria-hidden="true">
+    <rect x="162" y="82" width="198" height="78" rx="39" fill="#b8191f" stroke="#4a4a4a" stroke-width="2.5"/>
+    <rect x="170" y="90" width="182" height="62" rx="31" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.8"/>
+    <circle class="dlf-pulse-ring" cx="204" cy="100" r="11" fill="none" stroke="#ffffff" stroke-width="1.8" opacity="0.85"/>
+  </g>
+  <g class="dlf-hotspot" data-anatomy-target="phb" aria-hidden="true">
+    <circle cx="222" cy="121" r="12" fill="#ffd466" stroke="#4a4a4a" stroke-width="1.5"/>
+    <circle cx="262" cy="121" r="14" fill="#e3b13b" stroke="#4a4a4a" stroke-width="1.5"/>
+    <circle cx="304" cy="121" r="11" fill="#ffd466" stroke="#4a4a4a" stroke-width="1.5"/>
+    <circle class="dlf-pulse-ring" cx="262" cy="121" r="19" fill="none" stroke="#ffffff" stroke-width="1.6" opacity="0.85"/>
+    <text x="262" y="182" fill="var(--dlf-ink)" font-size="11.5" font-weight="700" text-anchor="middle">PHB Granules</text>
+  </g>
+  <g class="dlf-hotspot" data-anatomy-target="delftibactin" aria-hidden="true">
+    <path d="M 330 85 C 343 64, 356 60, 370 66" fill="none" stroke="var(--dlf-ink)" stroke-width="2" stroke-dasharray="3 3"/>
+    <circle cx="356" cy="60" r="8" fill="var(--dlf-surface)" stroke="var(--dlf-crimson)" stroke-width="2.5"/>
+    <circle cx="356" cy="60" r="3.5" fill="#b8191f"/>
+    <circle class="dlf-pulse-ring" cx="356" cy="60" r="14" fill="none" stroke="var(--dlf-crimson)" stroke-width="1.6" opacity="0.85"/>
+    <text x="334" y="34" fill="var(--dlf-ink)" font-size="11.5" font-weight="700" text-anchor="middle">Secreted Molecules</text>
+  </g>
+  <g class="dlf-hotspot" data-anatomy-target="gold" aria-hidden="true">
+    <circle cx="386" cy="106" r="8" fill="#e3b13b" stroke="#4a4a4a" stroke-width="1.8"/>
+    <circle cx="372" cy="144" r="7" fill="#e3b13b" stroke="#4a4a4a" stroke-width="1.8"/>
+    <circle cx="338" cy="182" r="7.5" fill="#e3b13b" stroke="#4a4a4a" stroke-width="1.8"/>
+    <circle cx="296" cy="58"  r="6.5" fill="#e3b13b" stroke="#4a4a4a" stroke-width="1.8"/>
+    <circle class="dlf-pulse-ring" cx="386" cy="106" r="14" fill="none" stroke="var(--dlf-gold)" stroke-width="1.8" opacity="0.85"/>
+    <text x="432" y="128" fill="var(--dlf-ink)" font-size="11.5" font-weight="700" text-anchor="middle">Au⁰ NPs</text>
+  </g>
+</svg>
+<div class="dlf-btn-row" role="group" aria-label="Explore Delftia cell features">
+  <button type="button" class="dlf-pill-btn" data-anatomy-part="envelope" aria-pressed="false">Cell Envelope</button>
+  <button type="button" class="dlf-pill-btn" data-anatomy-part="flagella" aria-pressed="false">Polar Flagella</button>
+  <button type="button" class="dlf-pill-btn" data-anatomy-part="phb" aria-pressed="false">PHB Granules</button>
+  <button type="button" class="dlf-pill-btn is-active" data-anatomy-part="delftibactin" aria-pressed="true">Secreted Molecules</button>
+  <button type="button" class="dlf-pill-btn" data-anatomy-part="gold" aria-pressed="false">Au⁰ Nanoparticles</button>
+</div>
+```
+
+::: {#dlf-anatomy-readout .dlf-readout aria-live="polite" aria-atomic="true"}
+::: {.dlf-anatomy-panel data-part="envelope" hidden="hidden"}
+**Gram-Negative Rod Envelope:** *Delftia* cells are straight or slightly curved aerobic, non-fermenting rods (bacilli) with a Gram-negative double membrane and do not form spores; strains typically test oxidase- and catalase-positive [@wen1999; @bilgin2015].
+:::
+
+::: {.dlf-anatomy-panel data-part="flagella" hidden="hidden"}
+**Polar Flagella:** Most *Delftia* strains are motile via polar flagella, enabling movement through soil water films, freshwater lakes, plant rhizospheres, and insect midguts [@wen1999; @li2015].
+:::
+
+::: {.dlf-anatomy-panel data-part="phb" hidden="hidden"}
+**Intracellular PHB / PHBV Granules:** Under carbon surplus, species such as *D. acidovorans* and *D. litopenaei* accumulate biodegradable polyhydroxyalkanoate polyester granules inside the cell as energy reserves [@loo2007; @chen2012].
+:::
+
+::: {.dlf-anatomy-panel data-part="delftibactin"}
+**Secreted Bioactive Molecules:** *Delftia* species export potent small molecules—including **delftibactin** in *D. acidovorans* to detoxify dissolved gold [@johnston2013] and **harmane** in *D. tsuruhatensis* TC1 to block *Plasmodium* parasites [@huang2023].
+:::
+
+::: {.dlf-anatomy-panel data-part="gold" hidden="hidden"}
+**Extracellular Au⁰ Nanoparticle Halo:** Secreted delftibactin chelates and chemically reduces toxic soluble $\text{Au}^{3+}$ ions into inert solid gold nanoparticles ($\text{Au}^0$) outside the cell wall [@johnston2013].
+:::
+:::
+:::
+:::
+
+## Discovery and taxonomy {#sec-timeline}
+
+Early bacteriologists grouped bacteria primarily by cell shape and carbon-utilization tests, whereas modern systematists compare **16S rRNA gene sequences** and **whole genomes**. First isolated from soil in Delft, Netherlands, in 1926 as *Pseudomonas acidovorans* and transferred to *Comamonas* in 1987, this lineage was placed into its own genus ***Delftia*** by @wen1999 within phylum *Pseudomonadota* (formerly *Proteobacteria*), class *Betaproteobacteria*, order *Burkholderiales*, and family *Comamonadaceae*.
+
+::: {.content-visible when-format="html"}
+::: {.dlf-box}
+::: {.dlf-box-header}
+### Interactive timeline: a century of *Delftia* (1926–2025)
+[Click a year or use Left/Right arrow keys]{.dlf-hint-text}
+:::
+
+```{=html}
+<div class="dlf-tl-rail-wrap">
+  <div class="dlf-timeline-track" role="tablist" aria-label="Delftia discovery timeline">
+    <button type="button" class="dlf-timeline-step is-past" id="dlf-tl-1926" role="tab" aria-selected="false" aria-controls="dlf-tlp-1926" tabindex="-1" data-year="1926"><span class="dlf-timeline-year">1926</span><span class="dlf-timeline-label">Delft Soil</span></button>
+    <button type="button" class="dlf-timeline-step is-past" id="dlf-tl-1987" role="tab" aria-selected="false" aria-controls="dlf-tlp-1987" tabindex="-1" data-year="1987"><span class="dlf-timeline-year">1987</span><span class="dlf-timeline-label">Comamonas</span></button>
+    <button type="button" class="dlf-timeline-step is-active" id="dlf-tl-1999" role="tab" aria-selected="true" aria-controls="dlf-tlp-1999" tabindex="0" data-year="1999"><span class="dlf-timeline-year">1999</span><span class="dlf-timeline-label">Genus Delftia</span></button>
+    <button type="button" class="dlf-timeline-step" id="dlf-tl-2003" role="tab" aria-selected="false" aria-controls="dlf-tlp-2003" tabindex="-1" data-year="2003"><span class="dlf-timeline-year">2003–09</span><span class="dlf-timeline-label">Sludge &amp; Lake</span></button>
+    <button type="button" class="dlf-timeline-step" id="dlf-tl-2013" role="tab" aria-selected="false" aria-controls="dlf-tlp-2013" tabindex="-1" data-year="2013"><span class="dlf-timeline-year">2013</span><span class="dlf-timeline-label">Gold &amp; delG</span></button>
+    <button type="button" class="dlf-timeline-step" id="dlf-tl-2015" role="tab" aria-selected="false" aria-controls="dlf-tlp-2015" tabindex="-1" data-year="2015"><span class="dlf-timeline-year">2012–17</span><span class="dlf-timeline-label">New Biomes</span></button>
+    <button type="button" class="dlf-timeline-step" id="dlf-tl-2022" role="tab" aria-selected="false" aria-controls="dlf-tlp-2022" tabindex="-1" data-year="2022"><span class="dlf-timeline-year">2022</span><span class="dlf-timeline-label">Pan-Genome</span></button>
+    <button type="button" class="dlf-timeline-step" id="dlf-tl-2023" role="tab" aria-selected="false" aria-controls="dlf-tlp-2023" tabindex="-1" data-year="2023"><span class="dlf-timeline-year">2023–25</span><span class="dlf-timeline-label">Strain TC1</span></button>
+  </div>
+</div>
+```
+
+::: {#dlf-tlp-1926 .dlf-timeline-panel role="tabpanel" aria-labelledby="dlf-tl-1926" hidden="hidden" data-year-panel="1926"}
+#### 1926 — Isolated in Delft as *Pseudomonas acidovorans*
+Dutch microbiologist L. E. den Dooren de Jong isolated an aerobic, motile, organic-acid-utilizing rod from soil in **Delft, Netherlands**, naming it *Pseudomonas acidovorans* based on morphology and growth tests [@wen1999].
+:::
+
+::: {#dlf-tlp-1987 .dlf-timeline-panel role="tabpanel" aria-labelledby="dlf-tl-1987" hidden="hidden" data-year-panel="1987"}
+#### 1987 — Reclassified into *Comamonas acidovorans*
+Tamaoka and colleagues used nucleic acid hybridization and chemotaxonomic markers (quinones and fatty acids) to separate this lineage from true *Pseudomonas* species, transferring it to *Comamonas acidovorans* [@wen1999].
+:::
+
+::: {#dlf-tlp-1999 .dlf-timeline-panel role="tabpanel" aria-labelledby="dlf-tl-1999" data-year-panel="1999"}
+#### 1999 — Genus *Delftia* Formally Established
+Sequencing PCR-amplified **16S rRNA genes** across *Comamonadaceae*, @wen1999 showed *Comamonas acidovorans* was phylogenetically distinct from the type species *Comamonas terrigena* and established the genus ***Delftia*** (type strain $\text{ATCC 15668}^{\text{T}}$) in honor of Delft's microbiology heritage.
+:::
+
+::: {#dlf-tlp-2003 .dlf-timeline-panel role="tabpanel" aria-labelledby="dlf-tl-2003" hidden="hidden" data-year-panel="2003"}
+#### 2003 & 2009 — *D. tsuruhatensis* and *D. lacustris* Described
+@shigematsu2003 described terephthalate-assimilating *Delftia tsuruhatensis* ($\text{T7}^{\text{T}}$) from activated sludge in Japan, and @jorgensen2009 described peptidoglycan-degrading *Delftia lacustris* ($\text{332}^{\text{T}}$) from Lake Sjælsø, Denmark, while emending *D. tsuruhatensis* as peptidoglycan-degrading.
+:::
+
+::: {#dlf-tlp-2013 .dlf-timeline-panel role="tabpanel" aria-labelledby="dlf-tl-2013" hidden="hidden" data-year-panel="2013"}
+#### 2013 — Delftibactin & Extracellular Gold Biomineralization
+@johnston2013 showed that *D. acidovorans* survives on gold nuggets by secreting the hybrid NRPS–PKS metallophore **delftibactin**, which binds toxic soluble $\text{Au}^{3+}$ and precipitates inert solid $\text{Au}^0$ nanoparticles outside the cell.
+:::
+
+::: {#dlf-tlp-2015 .dlf-timeline-panel role="tabpanel" aria-labelledby="dlf-tl-2015" hidden="hidden" data-year-panel="2015"}
+#### 2012–2017 — Shrimp Ponds, Deserts & Plant Rhizospheres
+Researchers expanded the genus to six validly published species by describing PHB-accumulating *D. litopenaei* from a Taiwanese shrimp pond [@chen2012], thermotolerant *D. deserti* from China's Turpan Desert [@li2015], and root-associated *D. rhizosphaerae* from Spain [@carro2017].
+:::
+
+::: {#dlf-tlp-2022 .dlf-timeline-panel role="tabpanel" aria-labelledby="dlf-tl-2022" hidden="hidden" data-year-panel="2022"}
+#### 2022 — Two Major Clades & an Open Pan-Genome
+Comparing 61 *Delftia* genomes (median size **6.6 Mb**, up to **7.3 Mb**), @bhat2022 identified two major clades (*D. acidovorans* soil/rhizosphere vs. *D. lacustris*/*D. tsuruhatensis* sludge/human-associated, 98.3% mean ANI) and an open pan-genome of **28,430 genes** built around **884 universal core genes**.
+:::
+
+::: {#dlf-tlp-2023 .dlf-timeline-panel role="tabpanel" aria-labelledby="dlf-tl-2023" hidden="hidden" data-year-panel="2023"}
+#### 2023–2025 — *D. tsuruhatensis* TC1 Blocks Vector-Borne Parasites
+@huang2023 demonstrated that *D. tsuruhatensis* TC1 suppresses *Plasmodium falciparum* malaria transmission in *Anopheles* mosquitoes via secreted **harmane**, and @cecilio2025 showed TC1 disrupts *Leishmania major* transmission in *Phlebotomus duboscqi* sand flies via midgut dysbiosis.
+:::
+
+```{=html}
+<div class="dlf-tl-footer">
+  <button type="button" class="dlf-btn" id="dlf-tl-prev">← Previous</button>
+  <span class="dlf-tl-counter" id="dlf-tl-counter" aria-live="polite">1999 — Milestone 3 of 8</span>
+  <button type="button" class="dlf-btn is-primary" id="dlf-tl-next">Next →</button>
+</div>
+```
+:::
+:::
+
+## Six recognized *Delftia* species {#sec-species}
+
+Six species are currently validly published in the genus *Delftia* [@wen1999; @shigematsu2003; @jorgensen2009; @chen2012; @li2015; @carro2017]. Whole-genome comparisons indicate **98.3% mean average nucleotide identity (ANI)** within the *D. lacustris* / *D. tsuruhatensis* clade, consistent with those two named taxa representing a single genomic species [@bhat2022].
+
+::: {.dlf-box}
+::: {.dlf-box-header}
+### Species explorer
+[Filter species by isolation habitat]{.dlf-hint-text}
+:::
+
+::: {.content-visible when-format="html"}
+```{=html}
+<div class="dlf-btn-row" role="group" aria-label="Filter Delftia species by habitat">
+  <button type="button" class="dlf-pill-btn is-active" data-clade="all" aria-pressed="true">All (6)</button>
+  <button type="button" class="dlf-pill-btn" data-clade="env" aria-pressed="false">Soil &amp; Roots</button>
+  <button type="button" class="dlf-pill-btn" data-clade="ww" aria-pressed="false">Sludge, Lake &amp; Vectors</button>
+  <button type="button" class="dlf-pill-btn" data-clade="aqua" aria-pressed="false">Shrimp Pond</button>
+  <button type="button" class="dlf-pill-btn" data-clade="dry" aria-pressed="false">Desert Soil</button>
+  <span id="dlf-filter-status" class="visually-hidden" aria-live="polite"></span>
+</div>
+```
+:::
+
+::: {.dlf-species-grid}
+::: {.dlf-species-card data-clade-card="env"}
+[Soil & Roots]{.dlf-tag} [Type species]{.dlf-tag .dlf-tag-focus}
+
+#### *Delftia acidovorans*
+[$\text{ATCC 15668}^{\text{T}}$ · ~66–67% G+C · @wen1999]{.dlf-species-meta}
+
+- Soil (Delft, Netherlands), water, roots, and gold nugget biofilms [@wen1999; @johnston2013].
+- Secretes **delftibactin** to precipitate $\text{Au}^{3+} \rightarrow \text{Au}^0$ nanoparticles [@johnston2013]; carries transposon 2,4-D pathway in strain P4a [@hoffmann2003]; makes PHBV granules [@loo2007]; rare opportunistic pathogen [@bilgin2015].
+:::
+
+::: {.dlf-species-card data-clade-card="ww"}
+[Sludge, Lake & Vectors]{.dlf-tag} [LSC 170 Focus]{.dlf-tag .dlf-tag-focus}
+
+#### *Delftia tsuruhatensis*
+[$\text{T7}^{\text{T}}$ · 66.2 mol% G+C · @shigematsu2003]{.dlf-species-meta}
+
+- Activated sludge (Japan), water, clinical isolates, and insect midguts [@shigematsu2003; @bhat2022].
+- Assimilates terephthalate [@shigematsu2003] and degrades peptidoglycan [@jorgensen2009]. **Strain TC1** suppresses malaria via harmane [@huang2023] and *Leishmania* via gut dysbiosis [@cecilio2025].
+:::
+
+::: {.dlf-species-card data-clade-card="ww"}
+[Sludge, Lake & Vectors]{.dlf-tag}
+
+#### *Delftia lacustris*
+[$\text{332}^{\text{T}}$ · 65.3 mol% G+C · @jorgensen2009]{.dlf-species-meta}
+
+- Mesotrophic lake water in **Lake Sjælsø, Denmark** [@jorgensen2009].
+- Degrades bacterial peptidoglycan with chitinase and lysozyme activity [@jorgensen2009]; shares 98.3% mean ANI with *D. tsuruhatensis* [@bhat2022].
+:::
+
+::: {.dlf-species-card data-clade-card="aqua"}
+[Shrimp Pond]{.dlf-tag}
+
+#### *Delftia litopenaei*
+[$\text{wsw-7}^{\text{T}}$ · 67.6 mol% G+C · @chen2012]{.dlf-species-meta}
+
+- Freshwater shrimp culture pond in Taiwan [@chen2012].
+- Accumulates intracellular poly-$\beta$-hydroxybutyrate (**PHB**) bioplastic granules [@chen2012].
+:::
+
+::: {.dlf-species-card data-clade-card="dry"}
+[Desert Soil]{.dlf-tag}
+
+#### *Delftia deserti*
+[$\text{YIM Y792}^{\text{T}}$ · 70.3 mol% G+C · @li2015]{.dlf-species-meta}
+
+- Desert soil in the **Turpan Desert, Xinjiang, China** [@li2015].
+- Grows from 20–45 °C (optimum 30 °C) and pH 6.0–9.0; hydrolyzes starch, cellulose, casein, chitin, and urea [@li2015].
+:::
+
+::: {.dlf-species-card data-clade-card="env"}
+[Soil & Roots]{.dlf-tag}
+
+#### *Delftia rhizosphaerae*
+[$\text{RA6}^{\text{T}}$ · 66.4 mol% G+C · @carro2017]{.dlf-species-meta}
+
+- Rhizosphere of gum rockrose (*Cistus ladanifer*) in Spain [@carro2017].
+- Oxidase- and catalase-positive root-zone symbiont in Mediterranean soils [@carro2017].
+:::
+:::
+:::
+
+<details>
+<summary>View side-by-side comparison table of all six species</summary>
+
+*G+C values reflect original species descriptions where reported and genome assemblies for D. acidovorans and D. lacustris [@wen1999; @bhat2022].*
+
+| Species | Original Isolation Source | DNA G+C | Signature Traits | Citations |
+| :--- | :--- | :--- | :--- | :--- |
+| ***D. acidovorans*** *(Type)* | Soil (Delft, Netherlands); water, gold biofilms | ~66–67% | Gold biomineralization (delftibactin); 2,4-D transposon; PHBV granules; rare opportunistic infections | @wen1999; @hoffmann2003; @loo2007; @johnston2013; @bilgin2015 |
+| ***D. tsuruhatensis*** | Activated sludge (Japan); insect vectors | 66.2 mol% | Terephthalate & peptidoglycan degradation; **strain TC1** blocks *Plasmodium* (harmane) & *Leishmania* (dysbiosis) | @shigematsu2003; @jorgensen2009; @huang2023; @cecilio2025 |
+| ***D. lacustris*** | Mesotrophic lake water (Lake Sjælsø, Denmark) | 65.3 mol% | Peptidoglycan, chitinase & lysozyme activity; 98.3% mean ANI with *D. tsuruhatensis* | @jorgensen2009; @bhat2022 |
+| ***D. litopenaei*** | Freshwater shrimp pond (Taiwan) | 67.6 mol% | Intracellular PHB bioplastic granule accumulation | @chen2012 |
+| ***D. deserti*** | Turpan Desert soil (Xinjiang, China) | 70.3 mol% | Grows up to 45 °C; hydrolyzes starch, cellulose, casein, chitin, and urea | @li2015 |
+| ***D. rhizosphaerae*** | *Cistus ladanifer* rhizosphere (Spain) | 66.4 mol% | Plant rhizosphere colonization; catalase- and oxidase-positive | @carro2017 |
+
+</details>
+
+## Virtual lab: gold biomineralization {#sec-gold-lab}
+
+Dissolved gold ions ($\text{Au}^{3+}$) are chemically reactive and lethal to most bacteria. @johnston2013 showed that *Delftia acidovorans* uses a hybrid NRPS–PKS gene cluster (including *delG*) to secrete **delftibactin**, binding $\text{Au}^{3+}$ outside the cell and reducing it into inert solid gold nanoparticles ($\text{Au}^0$). Compare **wild-type *D. acidovorans*** with a **delftibactin-deficient mutant ($\Delta del$)** below.
+
+::: {.content-visible when-format="html"}
+::: {.dlf-box}
+::: {.dlf-box-header}
+### Delftibactin gold detoxification assay
+[Conceptual classroom model of @johnston2013]{.dlf-hint-text}
+:::
+
+```{=html}
+<div class="dlf-sim-layout">
+  <div>
+    <fieldset class="dlf-fieldset">
+      <legend>1. Select genotype</legend>
+      <div class="dlf-choice-stack">
+        <button type="button" class="dlf-pill-btn dlf-choice-btn is-active" data-strain="wt" aria-pressed="true">Wild-Type <em>D. acidovorans</em> (delftibactin⁺)</button>
+        <button type="button" class="dlf-pill-btn dlf-choice-btn" data-strain="mutant" aria-pressed="false">&Delta;<em>del</em> Knockout Mutant (delftibactin⁻)</button>
+      </div>
+    </fieldset>
+    <div class="dlf-fieldset">
+      <label for="dlf-au-slider" style="font-size:0.88rem;font-weight:700;display:block;">
+        2. Dissolved Au³⁺: <span id="dlf-au-label" class="dlf-mono">200 μM Au³⁺</span>
+      </label>
+      <input id="dlf-au-slider" class="dlf-range" type="range" min="0" max="2" step="1" value="2" aria-valuetext="200 micromolar dissolved gold ions">
+      <div style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--dlf-muted);">
+        <span>0 μM</span><span>50 μM</span><span>200 μM</span>
+      </div>
+    </div>
+    <div class="dlf-btn-row">
+      <button type="button" class="dlf-btn" id="dlf-sim-pause" aria-pressed="false">⏸ Pause</button>
+      <button type="button" class="dlf-btn" id="dlf-sim-reset">Re-seed</button>
+    </div>
+  </div>
+  <div>
+    <div class="dlf-canvas-wrap">
+      <canvas id="dlf-gold-canvas" role="img" aria-label="Gold biomineralization simulation" aria-describedby="dlf-sim-note">
+        Simulation comparing wild-type Delftia acidovorans precipitating toxic Au3+ into solid Au0 nanoparticles versus a delftibactin-deficient mutant.
+      </canvas>
+      <div class="dlf-canvas-legend" aria-hidden="true">
+        <span><span class="dlf-dot" style="background:#b8191f;border:1px solid #4a4a4a;"></span>Toxic soluble Au³⁺</span>
+        <span><span class="dlf-dot" style="background:#fdf6e2;border:1.5px dashed #b8191f;"></span>Delftibactin zone</span>
+        <span><span class="dlf-dot" style="background:#e3b13b;border:1.5px solid #4a4a4a;"></span>Solid Au⁰ nanoparticles</span>
+      </div>
+    </div>
+    <div class="dlf-metrics-row" aria-live="polite">
+      <div class="dlf-metric-box"><div class="dlf-metric-label">Relative Viability</div><div class="dlf-metric-val dlf-mono" id="dlf-metric-survival">89%</div></div>
+      <div class="dlf-metric-box"><div class="dlf-metric-label">Extracellular Au⁰</div><div class="dlf-metric-val" id="dlf-metric-nano">Dense Au⁰ halo</div></div>
+      <div class="dlf-metric-box"><div class="dlf-metric-label">Free Soluble Au³⁺</div><div class="dlf-metric-val dlf-mono" id="dlf-metric-soluble">&lt; 18 μM</div></div>
+    </div>
+```
+
+::: {#dlf-sim-note .dlf-readout aria-live="polite" aria-atomic="true"}
+::: {.dlf-sim-explain data-sim-state="control" hidden="hidden"}
+**0 μM Au³⁺ Control:** Without toxic dissolved gold ions, both wild-type *D. acidovorans* and the $\Delta del$ mutant grow normally [@johnston2013].
+:::
+
+::: {.dlf-sim-explain data-sim-state="wt-50" hidden="hidden"}
+**Wild-Type at 50 μM Au³⁺:** Secreted delftibactin chelates dissolved $\text{Au}^{3+}$ and reduces it into inert extracellular $\text{Au}^0$ nanoparticles, protecting cell viability [@johnston2013].
+:::
+
+::: {.dlf-sim-explain data-sim-state="wt-200"}
+**Wild-Type at 200 μM Au³⁺:** Even under high gold stress, secreted delftibactin sequesters $\text{Au}^{3+}$ outside the cell wall into a halo of solid $\text{Au}^0$ nanoparticles [@johnston2013].
+:::
+
+::: {.dlf-sim-explain data-sim-state="mut-50" hidden="hidden"}
+**Δ*del* Mutant at 50 μM Au³⁺:** Unable to produce delftibactin, the mutant cannot precipitate $\text{Au}^{3+}$ extracellularly and suffers gold toxicity [@johnston2013].
+:::
+
+::: {.dlf-sim-explain data-sim-state="mut-200" hidden="hidden"}
+**Δ*del* Mutant at 200 μM Au³⁺:** High soluble $\text{Au}^{3+}$ overwhelms the delftibactin-deficient mutant, causing severe loss of viability without biological $\text{Au}^0$ precipitation [@johnston2013].
+:::
+:::
+
+```{=html}
+  </div>
+</div>
+```
+:::
+:::
+
+## Capabilities and One Health {#sec-capabilities}
+
+Beyond insect symbiosis and gold precipitation, *Delftia*'s open pan-genome supports pollutant cleanup, bioplastic synthesis, heavy-metal efflux, and rare clinical infections:
+
+::: {.panel-tabset}
+
+### Bioremediation
+
+Environmental *Delftia* strains can mineralize persistent synthetic compounds as carbon and energy sources:
+
+- **2,4-D Herbicide:** Alkalitolerant *D. acidovorans* strain P4a carries the complete 2,4-dichlorophenoxyacetic acid (2,4-D) degradation pathway (*tfd* gene clusters) on a ~30 kb chromosomal catabolic transposon flanked by IS1071 and IS1380 family insertion elements [@hoffmann2003].
+- **Plastics Building Blocks:** *D. tsuruhatensis* was originally isolated for assimilating **terephthalate**, a primary monomer of polyethylene terephthalate (PET) plastics, in activated sludge [@shigematsu2003].
+
+### PHB Bioplastics
+
+When carbon is abundant relative to other nutrients, *Delftia* species store intracellular polyester granules that serve as biodegradable thermoplastics:
+
+- *D. acidovorans* synthesizes native granules of **poly(3-hydroxybutyrate-co-3-hydroxyvalerate) (PHBV)** [@loo2007].
+- *D. litopenaei* accumulates **poly-$\beta$-hydroxybutyrate (PHB)** granules [@chen2012].
+
+### Heavy-Metal Defense
+
+Comparative genomics across 61 *Delftia* genomes reveals a two-tier defense against toxic metals [@johnston2013; @bhat2022]:
+
+- **Extracellular Chelation:** The *del* delftibactin gene cluster is conserved in **40 of 61** analyzed *Delftia* genomes, precipitating toxic $\text{Au}^{3+}$ outside the cell [@johnston2013; @bhat2022].
+- **Envelope Efflux:** Immediately adjacent to the *del* cluster sits a predicted **CzcABC-like** resistance-nodulation-cell division (RND) efflux system associated with exporting $\text{Co}^{2+}$, $\text{Zn}^{2+}$, and $\text{Cd}^{2+}$ ions [@bhat2022].
+
+### Clinical & One Health
+
+Although predominantly environmental, *D. acidovorans* (and clinical clade isolates of *D. tsuruhatensis* / *D. lacustris*) is a rare **opportunistic human pathogen** [@bilgin2015; @bhat2022]. Documented infections—including pneumonia, intravascular catheter-associated bacteremia, endocarditis, peritonitis, ocular infections, and urinary tract infections—most often affect hospitalized or immunocompromised patients, though cases in immunocompetent hosts also occur [@bilgin2015].
+
+| Antibiotic Class | Reported Clinical Profile |
+| :--- | :--- |
+| **Aminoglycosides** | Often resistant — avoid empiric monotherapy [@bilgin2015] |
+| **Carbapenems** | Typically susceptible (verify by susceptibility testing) [@bilgin2015] |
+| **Piperacillin-tazobactam** | Typically susceptible (verify by susceptibility testing) [@bilgin2015] |
+| **Expanded- & broad-spectrum cephalosporins** | Typically susceptible (verify by susceptibility testing) [@bilgin2015] |
+
+:::
+
+::: {.callout-note}
+### One Health & Open Research Questions
+Evaluating any microbe for field deployment requires connecting environmental microbiology to human and ecosystem health:
+
+- How effectively can *D. tsuruhatensis* TC1 or harmane be deployed in sugar baits or larval habitats without selecting for parasite resistance [@huang2023; @cecilio2025]?
+- Which accessory genes separate harmless environmental *Delftia* strains from opportunistic clinical isolates [@bilgin2015; @bhat2022]?
+- Can delftibactin or PHB pathways be scaled sustainably for e-waste gold recovery and low-cost bioplastics [@loo2007; @johnston2013]?
+:::
+
+::: {.content-visible when-format="html"}
+## Knowledge checks and reflection {#sec-check}
+
+Answer the self-check questions below to confirm your understanding before moving into [Module 1](module-1.qmd).
+
+::: {#dlf-quiz-source hidden="hidden"}
+::: {.dlf-quiz-item data-correct="1"}
+::: {.dlf-quiz-stem}
+How does *Delftia tsuruhatensis* strain TC1 suppress *Plasmodium falciparum* in *Anopheles* mosquitoes compared with *Leishmania major* in *Phlebotomus* sand flies [@huang2023; @cecilio2025]?
+:::
+
+1. It kills both insect vectors immediately after a blood meal.
+2. It inhibits *Plasmodium* in mosquitoes via secreted **harmane**, whereas in sand flies it disrupts *Leishmania* indirectly by inducing **midgut dysbiosis**.
+3. It uses CRISPR to edit mosquito and sand fly salivary gland genes.
+4. It forms dormant endospores that physically block the insect proboscis.
+
+::: {.dlf-quiz-explain}
+@huang2023 identified secreted **harmane** as TC1's antimalarial effector in mosquitoes without harming mosquito survival, whereas @cecilio2025 showed TC1 disrupts *L. major* in *P. duboscqi* sand flies indirectly through gut microbiome dysbiosis.
+:::
+:::
+
+::: {.dlf-quiz-item data-correct="1"}
+::: {.dlf-quiz-stem}
+In @johnston2013, why does a delftibactin-deficient mutant ($\Delta del$) fail to survive high concentrations of dissolved $\text{Au}^{3+}$?
+:::
+
+1. It requires dissolved gold ions as an essential cofactor for aerobic respiration.
+2. It cannot secrete delftibactin to chelate and reduce toxic soluble $\text{Au}^{3+}$ into inert extracellular $\text{Au}^0$ nanoparticles.
+3. Its polar flagella dissolve whenever gold ions are absent.
+4. It converts into a Gram-positive coccus under heavy-metal stress.
+
+::: {.dlf-quiz-explain}
+Soluble $\text{Au}^{3+}$ ions are highly toxic; wild-type *D. acidovorans* secretes the NRPS–PKS metallophore **delftibactin** to precipitate $\text{Au}^{3+}$ outside the cell as harmless solid $\text{Au}^0$ nanoparticles [@johnston2013].
+:::
+:::
+
+::: {.dlf-quiz-item data-correct="0"}
+::: {.dlf-quiz-stem}
+Why did @wen1999 reclassify *Comamonas* (formerly *Pseudomonas*) *acidovorans* into the new genus *Delftia*?
+:::
+
+1. 16S rRNA gene phylogenetic analysis showed it formed a distinct lineage separate from *Comamonas terrigena* within *Comamonadaceae*.
+2. Electron microscopy revealed a membrane-enclosed eukaryotic nucleus.
+3. It lost its Gram-negative outer membrane in laboratory culture.
+4. Whole-genome sequencing in 1926 proved it was identical to *Escherichia coli*.
+
+::: {.dlf-quiz-explain}
+@wen1999 sequenced 16S rRNA genes across *Comamonadaceae* to establish *Delftia* as a separate genus honoring Delft, Netherlands.
+:::
+:::
+
+::: {.dlf-quiz-item data-correct="2"}
+::: {.dlf-quiz-stem}
+Comparative genomics across 61 *Delftia* genomes found **884 universal core genes** within an **open pan-genome of 28,430 genes** [@bhat2022]. What does this indicate?
+:::
+
+1. Every *Delftia* strain carries the exact same metabolic genes.
+2. *Delftia* has one of the smallest known bacterial genomes (< 1 Mb).
+3. Extensive genomic plasticity and horizontal gene transfer allow strains to acquire specialized accessory traits across diverse habitats.
+4. *Delftia* can only grow inside sterile laboratory media.
+
+::: {.dlf-quiz-explain}
+Thousands of accessory genes—such as catabolic transposons [@hoffmann2003] and heavy-metal defense clusters—enable *Delftia* to adapt across soils, sludge, lakes, deserts, and host-associated niches [@bhat2022].
+:::
+:::
+
+::: {.dlf-quiz-item data-correct="2"}
+::: {.dlf-quiz-stem}
+When *Delftia acidovorans* causes rare opportunistic infections, which antibiotic class is often **resistant** and unreliable for empiric monotherapy [@bilgin2015]?
+:::
+
+1. Carbapenems
+2. Piperacillin-tazobactam
+3. Aminoglycosides
+4. Expanded-spectrum cephalosporins
+
+::: {.dlf-quiz-explain}
+*D. acidovorans* is characteristically resistant to **aminoglycosides**, whereas isolates are often susceptible to carbapenems, piperacillin-tazobactam, and expanded-/broad-spectrum cephalosporins when confirmed by testing [@bilgin2015].
+:::
+:::
+:::
+
+```{=html}
+<div id="dlf-quiz-container"></div>
+
+<div class="notes-wrap">
+  <label for="dlf-notes-input" class="notes-label">
+    C.R.E.A.T.E. reflection — Consider &amp; Think of the next experiment: Write one question or hypothesis about <em>Delftia tsuruhatensis</em> TC1 as you begin Section 1 or Section 2.
+  </label>
+  <textarea id="dlf-notes-input" class="notes-box" rows="4" aria-describedby="dlf-notes-status" placeholder="Type your notes or hypothesis here..."></textarea>
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-top:0.35rem;">
+    <small id="dlf-notes-status" class="notes-hint" role="status" aria-live="polite">Saved automatically in this browser.</small>
+    <div style="display:flex;gap:0.4rem;">
+      <button type="button" class="dlf-btn-link" id="dlf-notes-copy">Copy notes</button>
+      <button type="button" class="dlf-btn-link" id="dlf-notes-clear">Clear</button>
+    </div>
+  </div>
+</div>
+```
+:::
+
+### Key takeaways {.takeaways}
+
+- **Identity & Genomics:** *Delftia* (*Comamonadaceae*) comprises aerobic, motile, non-sporulating Gram-negative rods across **six validly published species** [@wen1999; @shigematsu2003; @jorgensen2009; @chen2012; @li2015; @carro2017], with ~6.6 Mb high-GC (~65–70.3%) genomes and an open pan-genome of 28,430 genes (884 core genes) [@li2015; @bhat2022].
+- **LSC 170 Vector Symbiosis:** *D. tsuruhatensis* **strain TC1** blocks *Plasmodium falciparum* in mosquitoes via secreted **harmane** [@huang2023] and disrupts *Leishmania major* transmission in sand flies via **midgut dysbiosis** [@cecilio2025].
+- **Environmental Chemistry & One Health:** Other *Delftia* strains precipitate solid gold via **delftibactin** [@johnston2013], degrade 2,4-D and terephthalate [@hoffmann2003; @shigematsu2003], store biodegradable PHB/PHBV plastics [@loo2007; @chen2012], and rarely cause aminoglycoside-resistant opportunistic infections [@bilgin2015].
+
+Full citations are listed in the [References](references.qmd).
+
+:::

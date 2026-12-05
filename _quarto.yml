@@ -18,6 +18,8 @@ book:
     left:
       - text: "Home"
         href: index.qmd
+      - text: "Background"
+        href: background.qmd
       - text: "Section 1: Malaria"
         menu:
           - text: "Module 1: Getting Started"
