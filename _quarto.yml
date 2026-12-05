@@ -13,6 +13,7 @@ book:
   sidebar: false
   navbar:
     logo: "images/Microbial Superheroes course logo.png"
+    logo-alt: "LSC 170: Microbial Superheroes home"
     pinned: true
     collapse-below: lg
     left:
@@ -110,6 +111,9 @@ format:
     lang: en
     number-sections: false
     search: true
+    include-before-body:
+      text: |
+        <a class="skip-link" href="#quarto-content">Skip to main content</a>
   pdf:
     documentclass: scrbook
     toc: true
