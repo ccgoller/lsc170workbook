@@ -126,6 +126,30 @@ fieldset.quiz-q { min-width: 0; }
   background: $cape-red;
   transition: width .12s linear;
 }
+.lsc-pdf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: .65rem;
+}
+.lsc-pdf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  font-size: .88rem;
+  font-weight: 700;
+  padding: .35rem .75rem;
+  border: 2px solid $charcoal;
+  border-radius: 8px;
+  background: #ffffff;
+  color: $cape-red;
+  text-decoration: none;
+}
+.lsc-pdf-btn:hover {
+  background: #fbe9ea;
+  border-color: $cape-red;
+  color: #791015;
+}
 .notes-wrap { margin: 1rem 0; }
 .notes-label { display: block; font-weight: 700; margin-bottom: .3rem; }
 .notes-box {

@@ -38,6 +38,8 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Render Quarto book
         run: quarto render
+      - name: Render per-page and per-section PDFs
+        run: python3 scripts/build_pdfs.py
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
