@@ -23,6 +23,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: quarto-dev/quarto-actions/setup@v2
+      - name: Install Roboto font for PDF rendering
+        run: sudo apt-get update && sudo apt-get install -y fonts-roboto
       - uses: quarto-dev/quarto-actions/render@v2
       - name: Render per-page and per-section PDFs
         run: python3 scripts/build_pdfs.py

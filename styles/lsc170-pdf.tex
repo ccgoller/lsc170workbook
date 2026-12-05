@@ -1,0 +1,22 @@
+% LSC 170: Microbial Superheroes — LaTeX PDF Theme (Roboto + Website Palette)
+\usepackage[sfdefault]{roboto}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor}
+
+\definecolor{capered}{HTML}{B8191F}
+\definecolor{charcoal}{HTML}{4A4A4A}
+\definecolor{lscink}{HTML}{24272B}
+\definecolor{lscgold}{HTML}{8A6410}
+
+\color{lscink}
+\addtokomafont{disposition}{\sffamily\bfseries}
+\addtokomafont{chapter}{\color{capered}}
+\addtokomafont{section}{\color{charcoal}}
+\addtokomafont{subsection}{\color{capered}}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=capered,
+  urlcolor=capered,
+  citecolor=capered
+}

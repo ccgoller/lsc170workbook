@@ -93,7 +93,12 @@ def main():
 
         # 1. Individual page PDFs
         (proj / "_quarto.yml").write_text(
-            "project:\n  type: default\nbibliography: references.bib\n",
+            "project:\n"
+            "  type: default\n"
+            "bibliography: references.bib\n"
+            "format:\n"
+            "  typst:\n"
+            "    include-in-header: styles/lsc170-pdf.typ\n",
             encoding="utf-8",
         )
         for page in PAGES:
@@ -137,7 +142,7 @@ def main():
                 f"book:\n  title: \"LSC 170: {cfg['title']}\"\n"
                 f"  author: \"Carlos C. Goller\"\n"
                 f"  chapters:\n    - index.qmd\n{chapters_yaml}\n"
-                f"format:\n  typst:\n    toc: true\n",
+                f"format:\n  typst:\n    toc: true\n    include-in-header: styles/lsc170-pdf.typ\n",
                 encoding="utf-8",
             )
             run_quarto(["quarto", "render", "--to", "typst"], cwd=proj)
