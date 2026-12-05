@@ -1,6 +1,7 @@
 % LSC 170: Microbial Superheroes — LaTeX PDF Theme (Roboto + Website Palette)
-\usepackage[sfdefault]{roboto}
-\usepackage[T1]{fontenc}
+\usepackage{fontspec}
+\setmainfont{Roboto}
+\setsansfont{Roboto}
 \usepackage{xcolor}
 
 \definecolor{capered}{HTML}{B8191F}
@@ -14,9 +15,11 @@
 \addtokomafont{section}{\color{charcoal}}
 \addtokomafont{subsection}{\color{capered}}
 
-\hypersetup{
-  colorlinks=true,
-  linkcolor=capered,
-  urlcolor=capered,
-  citecolor=capered
+\AtBeginDocument{
+  \hypersetup{
+    colorlinks=true,
+    linkcolor=capered,
+    urlcolor=capered,
+    citecolor=capered
+  }
 }
