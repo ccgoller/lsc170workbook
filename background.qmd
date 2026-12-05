@@ -6,19 +6,11 @@ format:
     css: styles/delftia.css
     include-after-body:
       text: |
+        <script src="scripts/workbook-progress.js"></script>
         <script src="scripts/delftia-interactive.js"></script>
 ---
 
 ::: {.dlf-page}
-
-::: {.content-visible when-format="html"}
-```{=html}
-<!-- Sticky top reading progress bar (positioned right below #quarto-header) -->
-<div class="dlf-reading-progress" id="dlf-reading-progress" role="progressbar" aria-label="Chapter reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-  <div class="dlf-reading-progress-fill" id="dlf-reading-progress-fill"></div>
-</div>
-```
-:::
 
 ## Chapter overview {#sec-overview}
 

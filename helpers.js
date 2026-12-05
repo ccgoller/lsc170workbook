@@ -46,7 +46,7 @@ export function notes(key, prompt) {
     el("small", { id: hintId, className: "notes-hint", textContent: "Saved automatically in this browser." }));
 }
 
-// To-do checklist with a progress count, saved in the browser.
+// To-do checklist with a progress count and visual progress bar, saved in the browser.
 export function checklist(key, items) {
   const wrap = el("fieldset", { className: "quiz-q" });
   const progressId = `${key}-progress`;
@@ -57,10 +57,23 @@ export function checklist(key, items) {
   progress.setAttribute("role", "status");
   progress.setAttribute("aria-live", "polite");
   progress.setAttribute("aria-atomic", "true");
+
+  const barTrack = el("div", { className: "checklist-bar-track" });
+  barTrack.setAttribute("role", "progressbar");
+  barTrack.setAttribute("aria-labelledby", progressId);
+  barTrack.setAttribute("aria-valuemin", "0");
+  barTrack.setAttribute("aria-valuemax", "100");
+  barTrack.setAttribute("aria-valuenow", "0");
+  const barFill = el("div", { className: "checklist-bar-fill" });
+  barTrack.append(barFill);
+
   const boxes = [];
   const update = () => {
     const n = boxes.filter((b) => b.checked).length;
-    progress.textContent = `${n} of ${items.length} complete`;
+    const pct = items.length ? Math.round((n / items.length) * 100) : 0;
+    progress.textContent = `${n} of ${items.length} complete (${pct}%)`;
+    barFill.style.width = `${pct}%`;
+    barTrack.setAttribute("aria-valuenow", String(pct));
   };
   items.forEach((t, i) => {
     const k = `${key}-${i}`;
@@ -72,7 +85,7 @@ export function checklist(key, items) {
     boxes.push(cb);
     wrap.append(el("label", { className: "quiz-option", htmlFor: k }, cb, " " + t));
   });
-  wrap.append(progress);
+  wrap.append(progress, barTrack);
   update();
   return wrap;
 }
