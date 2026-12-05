@@ -98,11 +98,46 @@ def main():
             "bibliography: references.bib\n"
             "format:\n"
             "  typst:\n"
-            "    include-in-header: styles/lsc170-pdf.typ\n",
+            "    mainfont: Roboto\n"
+            "    fontsize: 10.5pt\n"
+            "    linkcolor: \"#B8191F\"\n"
+            "    margin:\n"
+            "      x: 0.85in\n"
+            "      y: 0.85in\n"
+            "    include-before-body: styles/lsc170-pdf.typ\n",
             encoding="utf-8",
         )
         for page in PAGES:
             stem = Path(page).stem
+            qmd_path = proj / page
+            raw_txt = qmd_path.read_text(encoding="utf-8")
+            # Extract title from YAML front matter or first H1 so our styled banner shows it
+            m_yaml = re.match(r"^---\s*\n(.*?)\n---\s*\n", raw_txt, re.S)
+            page_title = stem.replace("-", " ").title()
+            body_txt = raw_txt
+            if m_yaml:
+                ym = re.search(r'^title:\s*["\']?(.*?)["\']?\s*$', m_yaml.group(1), re.M)
+                if ym:
+                    page_title = ym.group(1)
+                body_txt = raw_txt[m_yaml.end():]
+                # Remove YAML title so Quarto doesn't emit a duplicate plain black title
+                new_yaml = re.sub(r'^title:.*\n?', '', m_yaml.group(1), flags=re.M).strip()
+                header_yaml = f"---\n{new_yaml}\n---\n\n" if new_yaml else ""
+            else:
+                m_h1 = re.match(r"^\s*#\s+(.+?)(?:\s*\{\.unnumbered\})?\s*\n", raw_txt)
+                if m_h1:
+                    page_title = m_h1.group(1).strip()
+                    body_txt = raw_txt[m_h1.end():]
+                header_yaml = ""
+
+            typ_title = page_title.replace("*", "")
+            banner = (
+                "```{=typst}\n"
+                f'#lsc-title-banner(title: "{typ_title}", is-section: false)\n'
+                "```\n\n"
+            )
+            qmd_path.write_text(header_yaml + banner + body_txt, encoding="utf-8")
+
             print(f"Rendering page PDF: {stem}.pdf")
             run_quarto(["quarto", "render", page, "--to", "typst"], cwd=proj)
             pdf_src = proj / f"{stem}.pdf"
@@ -110,46 +145,66 @@ def main():
                 raise FileNotFoundError(f"Expected {pdf_src} was not created")
             shutil.copy2(pdf_src, OUT_DIR / f"{stem}.pdf")
 
-        # 2. Combined section PDFs
+        # 2. Combined section PDFs (rendered with type: default so our gray/red/yellow cover + logo is used instead of orange-book)
+        shutil.rmtree(proj)
+        shutil.copytree(
+            ROOT,
+            proj,
+            ignore=shutil.ignore_patterns("_book", ".quarto", ".git", ".licenses"),
+        )
+        sanitize_copy(proj)
         base_url = "https://ccgoller.github.io/lsc170workbook"
+        (proj / "_quarto.yml").write_text(
+            "project:\n"
+            "  type: default\n"
+            "bibliography: references.bib\n"
+            "format:\n"
+            "  typst:\n"
+            "    mainfont: Roboto\n"
+            "    fontsize: 10.5pt\n"
+            "    linkcolor: \"#B8191F\"\n"
+            "    margin:\n"
+            "      x: 0.85in\n"
+            "      y: 0.85in\n"
+            "    toc: false\n"
+            "    include-before-body: styles/lsc170-pdf.typ\n",
+            encoding="utf-8",
+        )
         for sec_slug, cfg in SECTIONS.items():
             print(f"Rendering section PDF: {sec_slug}.pdf")
-            # Rewrite cross-chapter .qmd links not in this section to live web URLs
             in_section = set(cfg["chapters"])
+            parts = [
+                "```{=typst}\n"
+                f'#lsc-title-banner(title: "{cfg["title"]}", subtitle: "Combined Section Modules", is-section: true)\n'
+                "```\n\n"
+            ]
             for qmd_name in cfg["chapters"]:
-                qmd_path = proj / qmd_name
-                txt = qmd_path.read_text(encoding="utf-8")
+                txt = (proj / qmd_name).read_text(encoding="utf-8")
+                m_yaml = re.match(r"^---\s*\n(.*?)\n---\s*\n", txt, re.S)
+                ch_title = None
+                body = txt
+                if m_yaml:
+                    ym = re.search(r'^title:\s*["\']?(.*?)["\']?\s*$', m_yaml.group(1), re.M)
+                    if ym:
+                        ch_title = ym.group(1)
+                    body = txt[m_yaml.end():]
                 def _repl(m):
                     target_qmd, anchor = m.group(1), m.group(2) or ""
-                    if target_qmd in in_section:
-                        return m.group(0)
                     stem = target_qmd[:-4]
                     return f"]({base_url}/{stem}.html{anchor})"
-                txt = re.sub(r"\]\(([a-zA-Z0-9_-]+\.qmd)(#[^)]*)?\)", _repl, txt)
-                qmd_path.write_text(txt, encoding="utf-8")
+                body = re.sub(r"\]\(([a-zA-Z0-9_-]+\.qmd)(#[^)]*)?\)", _repl, body)
+                if ch_title:
+                    parts.append(f"# {ch_title}\n\n{body}\n")
+                else:
+                    parts.append(f"{body}\n")
 
-            chapters_yaml = "\n".join(f"    - {c}" for c in cfg["chapters"])
-            # Quarto book mode requires index.qmd as the home chapter
-            (proj / "index.qmd").write_text(
-                f"# {cfg['title']} {{.unnumbered}}\n\n"
-                f"Combined workbook modules for **{cfg['title']}** (*LSC 170: Microbial Superheroes*).\n",
-                encoding="utf-8",
-            )
-            book_out = proj / f"_sec_{sec_slug}"
-            (proj / "_quarto.yml").write_text(
-                f"project:\n  type: book\n  output-dir: {book_out.name}\n"
-                f"bibliography: references.bib\n"
-                f"book:\n  title: \"LSC 170: {cfg['title']}\"\n"
-                f"  author: \"Carlos C. Goller\"\n"
-                f"  chapters:\n    - index.qmd\n{chapters_yaml}\n"
-                f"format:\n  typst:\n    toc: true\n    include-in-header: styles/lsc170-pdf.typ\n",
-                encoding="utf-8",
-            )
-            run_quarto(["quarto", "render", "--to", "typst"], cwd=proj)
-            pdfs = list(book_out.glob("*.pdf"))
-            if not pdfs:
-                raise FileNotFoundError(f"No section PDF generated in {book_out}")
-            shutil.copy2(pdfs[0], OUT_DIR / f"{sec_slug}.pdf")
+            sec_qmd = proj / f"{sec_slug}.qmd"
+            sec_qmd.write_text("\n\n".join(parts), encoding="utf-8")
+            run_quarto(["quarto", "render", sec_qmd.name, "--to", "typst"], cwd=proj)
+            pdf_src = proj / f"{sec_slug}.pdf"
+            if not pdf_src.exists():
+                raise FileNotFoundError(f"Expected {pdf_src} was not created")
+            shutil.copy2(pdf_src, OUT_DIR / f"{sec_slug}.pdf")
 
     print(f"Done! Generated {len(list(OUT_DIR.glob('*.pdf')))} PDFs in {OUT_DIR}")
 

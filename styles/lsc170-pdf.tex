@@ -1,19 +1,31 @@
-% LSC 170: Microbial Superheroes — LaTeX PDF Theme (Roboto + Website Palette)
+% LSC 170: Microbial Superheroes — LaTeX PDF Theme (Roboto + Grays/Reds/Yellows + Logo)
 \usepackage{fontspec}
 \setmainfont{Roboto}
 \setsansfont{Roboto}
 \usepackage{xcolor}
+\usepackage{graphicx}
 
 \definecolor{capered}{HTML}{B8191F}
 \definecolor{charcoal}{HTML}{4A4A4A}
 \definecolor{lscink}{HTML}{24272B}
 \definecolor{lscgold}{HTML}{8A6410}
+\definecolor{lscyellow}{HTML}{E3B13B}
+\definecolor{lscgraybg}{HTML}{F4F5F7}
 
 \color{lscink}
 \addtokomafont{disposition}{\sffamily\bfseries}
+\addtokomafont{title}{\color{capered}}
+\addtokomafont{subtitle}{\color{charcoal}}
+\addtokomafont{author}{\color{charcoal}}
 \addtokomafont{chapter}{\color{capered}}
 \addtokomafont{section}{\color{charcoal}}
 \addtokomafont{subsection}{\color{capered}}
+
+\titlehead{%
+  \centering
+  \includegraphics[width=1.4in]{images/Microbial Superheroes course logo.png}\\[0.6em]
+  {\color{lscgold}\rule{0.55\textwidth}{2.5pt}}
+}
 
 \AtBeginDocument{
   \hypersetup{
