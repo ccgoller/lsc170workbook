@@ -57,12 +57,12 @@ Require a `#MyLimit`: a limit the student sees that the authors do not state.
 
 ```{ojs}
 //| echo: false
-quiz("sf6q1", "Reasoning in CER explains...", ["Why the evidence supports the claim", "The title", "The methods", "The authors"], 0, "It links evidence to claim.")
+quiz("sf6q1", "Reasoning in CER explains...", ["The methods", "The authors", "Why the evidence supports the claim", "The title"], 2, "It links evidence to claim.")
 ```
 
 ```{ojs}
 //| echo: false
-quiz("sf6q2", "A good claim is...", ["Specific and supported by data", "Vague", "Unrelated to data", "Only an opinion"], 0, "Claims must be evidence-backed.")
+quiz("sf6q2", "A good claim is...", ["Vague", "Unrelated to data", "Only an opinion", "Specific and supported by data"], 3, "Claims must be evidence-backed.")
 ```
 
 ```{ojs}
@@ -77,7 +77,7 @@ quiz("sf6q4", "Why note limits?", ["They set confidence in the conclusions", "Th
 
 ```{ojs}
 //| echo: false
-quiz("sf6q5", "#Strength marks...", ["A strong aspect of the study", "A weakness", "A term", "A gap"], 0, "Credit what is done well.")
+quiz("sf6q5", "#Strength marks...", ["A term", "A gap", "A weakness", "A strong aspect of the study"], 3, "Credit what is done well.")
 ```
 
 ## Group challenge: Write the Discussion

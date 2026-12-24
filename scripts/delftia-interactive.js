@@ -25,7 +25,6 @@
   }
 
   ready(function () {
-    initReadingProgress();
     initTodoChecklist();
     initAnatomyExplorer();
     initTimeline();
@@ -34,32 +33,6 @@
     initQuizFromDom();
     initReflectionNotes();
   });
-
-  /* 1. Sticky Reading Progress Bar (pinned directly under #quarto-header) */
-  function initReadingProgress() {
-    var bar  = document.getElementById('dlf-reading-progress');
-    var fill = document.getElementById('dlf-reading-progress-fill');
-    var header = document.getElementById('quarto-header');
-    if (!bar || !fill) return;
-
-    function syncPositionAndProgress() {
-      var topPx = 0;
-      if (header) {
-        var rect = header.getBoundingClientRect();
-        if (rect.bottom > 0) topPx = Math.max(0, Math.round(rect.bottom));
-      }
-      bar.style.setProperty('--dlf-header-bottom', topPx + 'px');
-
-      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      var pct = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / docHeight) * 100))) : 0;
-      fill.style.width = pct + '%';
-      bar.setAttribute('aria-valuenow', String(pct));
-    }
-
-    window.addEventListener('scroll', syncPositionAndProgress, { passive: true });
-    window.addEventListener('resize', syncPositionAndProgress, { passive: true });
-    syncPositionAndProgress();
-  }
 
   /* 2. Chapter To-Do List + Visual Completion Progress Bar */
   function initTodoChecklist() {
@@ -209,6 +182,16 @@
       if (prevBtn) prevBtn.disabled = idx === 0;
       if (nextBtn) nextBtn.disabled = idx === steps.length - 1;
       if (counter) counter.textContent = yearLabel + ' — Milestone ' + (idx + 1) + ' of ' + steps.length;
+      var rail = stepEl.closest('.dlf-tl-rail-wrap');
+      if (rail && rail.scrollWidth > rail.clientWidth) {
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var targetLeft = stepEl.offsetLeft - (rail.clientWidth - stepEl.offsetWidth) / 2;
+        if (rail.scrollTo) {
+          rail.scrollTo({ left: Math.max(0, targetLeft), behavior: (userTriggered && !prefersReduced) ? 'smooth' : 'auto' });
+        } else {
+          rail.scrollLeft = Math.max(0, targetLeft);
+        }
+      }
       if (userTriggered) markTodoComplete(TODO_KEYS[1]);
     }
 
@@ -296,7 +279,7 @@
     function resizeCanvas() {
       var rect = canvas.getBoundingClientRect();
       var dpr = window.devicePixelRatio || 1;
-      var w = Math.max(280, rect.width || 440);
+      var w = Math.max(180, Math.floor(rect.width) || 320);
       var h = Math.max(190, rect.height || 210);
       canvas.width = w * dpr;
       canvas.height = h * dpr;
@@ -396,7 +379,7 @@
       ctx.fillStyle = isDark ? '#1d2227' : '#f8f9fa';
       ctx.fillRect(0, 0, w, h);
 
-      var haloRx = 92;
+      var haloRx = w < 260 ? Math.min(92, w * 0.4) : 92;
       var haloRy = 56;
       if (state.strain === 'wt' && state.auIndex > 0) {
         ctx.save();
@@ -412,8 +395,9 @@
       }
 
       var stressed = state.strain === 'mutant' && state.auIndex > 0;
+      var rodW = w < 260 ? Math.min(108, w * 0.44) : 108;
       drawRod(
-        cx, cy, 108, 38,
+        cx, cy, rodW, 38,
         stressed ? (isDark ? '#4a2529' : '#e9ecef') : '#b8191f',
         stressed ? (isDark ? '#ff9b9f' : '#4a4a4a') : '#6e0e12',
         stressed

@@ -57,27 +57,27 @@ Panelists should rate feasibility, significance and clarity; share feedback in w
 
 ```{ojs}
 //| echo: false
-quiz("sf7q1", "A good aim is...", ["Specific and testable", "Broad and vague", "Already answered", "Without controls"], 0, "Aims must be testable.")
+quiz("sf7q1", "A good aim is...", ["Already answered", "Specific and testable", "Broad and vague", "Without controls"], 1, "Aims must be testable.")
 ```
 
 ```{ojs}
 //| echo: false
-quiz("sf7q2", "Feasibility asks...", ["Can this realistically be done?", "Is it famous?", "Is it long?", "Is it cited?"], 0, "Plans must be doable.")
+quiz("sf7q2", "Feasibility asks...", ["Is it long?", "Is it famous?", "Can this realistically be done?", "Is it cited?"], 2, "Plans must be doable.")
 ```
 
 ```{ojs}
 //| echo: false
-quiz("sf7q3", "A next experiment should...", ["Fill a gap or extend the paper", "Repeat Figure 1 exactly", "Ignore the findings", "Skip controls"], 0, "It builds on what is known.")
+quiz("sf7q3", "A next experiment should...", ["Fill a gap or extend the paper", "Ignore the findings", "Skip controls", "Repeat Figure 1 exactly"], 0, "It builds on what is known.")
 ```
 
 ```{ojs}
 //| echo: false
-quiz("sf7q4", "Every aim should list...", ["Controls and a readout", "Only a title", "Only costs", "Only authors"], 0, "These make the aim evaluable.")
+quiz("sf7q4", "Every aim should list...", ["Only a title", "Controls and a readout", "Only authors", "Only costs"], 1, "These make the aim evaluable.")
 ```
 
 ```{ojs}
 //| echo: false
-quiz("sf7q5", "Significance explains...", ["Why the answer matters", "How long it takes", "Who funds it", "The font"], 0, "It justifies the work.")
+quiz("sf7q5", "Significance explains...", ["How long it takes", "The font", "Why the answer matters", "Who funds it"], 2, "It justifies the work.")
 ```
 
 ## Group challenge: Mini-Grant Panel

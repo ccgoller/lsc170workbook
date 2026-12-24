@@ -63,22 +63,22 @@ quiz("sf2q1", "What makes a statement a hypothesis?", ["It is testable", "It is 
 
 ```{ojs}
 //| echo: false
-quiz("sf2q2", "A prediction is...", ["What you expect if the hypothesis is true", "The conclusion", "A control", "A citation"], 0, "Predictions follow from hypotheses.")
+quiz("sf2q2", "A prediction is...", ["A control", "What you expect if the hypothesis is true", "A citation", "The conclusion"], 1, "Predictions follow from hypotheses.")
 ```
 
 ```{ojs}
 //| echo: false
-quiz("sf2q3", "A #Gap annotation marks...", ["Something the field does not yet know", "A figure", "A typo", "A reference"], 0, "The gap motivates the study.")
+quiz("sf2q3", "A #Gap annotation marks...", ["A reference", "A figure", "Something the field does not yet know", "A typo"], 2, "The gap motivates the study.")
 ```
 
 ```{ojs}
 //| echo: false
-quiz("sf2q4", "Why check whether a paper was peer reviewed?", ["It signals expert scrutiny", "It guarantees truth", "It shortens the paper", "It adds figures"], 0, "Review is one signal of reliability, not a guarantee.")
+quiz("sf2q4", "Why check whether a paper was peer reviewed?", ["It guarantees truth", "It shortens the paper", "It adds figures", "It signals expert scrutiny"], 3, "Review is one signal of reliability, not a guarantee.")
 ```
 
 ```{ojs}
 //| echo: false
-quiz("sf2q5", "Vector competence refers to...", ["An insect's ability to acquire and transmit a parasite", "A lab skill", "A drug dose", "A gene"], 0, "It measures transmission ability.")
+quiz("sf2q5", "Vector competence refers to...", ["A drug dose", "An insect's ability to acquire and transmit a parasite", "A gene", "A lab skill"], 1, "It measures transmission ability.")
 ```
 
 ## Group challenge: Hypothesis Board

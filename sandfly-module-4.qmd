@@ -58,54 +58,54 @@ Rotate roles. Ask each Evidence checker to point to the exact panel supporting a
 
 ```{ojs}
 //| echo: false
-quiz("sf4qa1", "Start analyzing a figure by looking at...", ["Axes and legend", "The conclusion", "The references", "The journal"], 0, "Begin with what is plotted.")
+quiz("sf4qa1", "Start analyzing a figure by looking at...", ["The conclusion", "The references", "Axes and legend", "The journal"], 2, "Begin with what is plotted.")
 ```
 
 ```{ojs}
 //| echo: false
-quiz("sf4qa2", "Effect size tells you...", ["How big a difference is", "Whether the paper is reviewed", "The sample's name", "The p-value only"], 0, "Magnitude matters.")
+quiz("sf4qa2", "Effect size tells you...", ["Whether the paper is reviewed", "The sample's name", "The p-value only", "How big a difference is"], 3, "Magnitude matters.")
 ```
 
 ```{ojs}
 //| echo: false
-quiz("sf4qa3", "An assumption is...", ["Taken as true without being tested", "Always false", "A result", "A control"], 0, "Assumptions should be listed.")
+quiz("sf4qa3", "An assumption is...", ["A result", "Taken as true without being tested", "A control", "Always false"], 1, "Assumptions should be listed.")
 ```
 
 ```{ojs}
 //| echo: false
-quiz("sf4qa4", "Quantitative evidence is...", ["Numerical", "A drawing only", "An opinion", "A hypothesis"], 0, "It is measured in numbers.")
+quiz("sf4qa4", "Quantitative evidence is...", ["A hypothesis", "A drawing only", "Numerical", "An opinion"], 2, "It is measured in numbers.")
 ```
 
 ```{ojs}
 //| echo: false
-quiz("sf4qa5", "An inference is...", ["A conclusion drawn from evidence", "Raw data", "A method", "A citation"], 0, "Inferences go beyond the data.")
+quiz("sf4qa5", "An inference is...", ["Raw data", "A conclusion drawn from evidence", "A method", "A citation"], 1, "Inferences go beyond the data.")
 ```
 
 ### Part B
 
 ```{ojs}
 //| echo: false
-quiz("sf4qb1", "Which belongs on a DAS?", ["Question, controls, readout, result, assumptions, implications", "Only the title", "Only the legend", "Only references"], 0, "The DAS covers every part of a figure.")
+quiz("sf4qb1", "Which belongs on a DAS?", ["Only references", "Only the title", "Only the legend", "Question, controls, readout, result, assumptions, implications"], 3, "The DAS covers every part of a figure.")
 ```
 
 ```{ojs}
 //| echo: false
-quiz("sf4qb2", "A strong mechanism claim should be...", ["Supported by evidence from the figures", "Based on the abstract only", "Unfalsifiable", "Without controls"], 0, "Claims need evidence.")
+quiz("sf4qb2", "A strong mechanism claim should be...", ["Based on the abstract only", "Unfalsifiable", "Without controls", "Supported by evidence from the figures"], 3, "Claims need evidence.")
 ```
 
 ```{ojs}
 //| echo: false
-quiz("sf4qb3", "Qualitative evidence is...", ["Descriptive, not numerical", "Always weaker", "Always stronger", "A statistic"], 0, "It describes observations.")
+quiz("sf4qb3", "Qualitative evidence is...", ["Always stronger", "A statistic", "Always weaker", "Descriptive, not numerical"], 3, "It describes observations.")
 ```
 
 ```{ojs}
 //| echo: false
-quiz("sf4qb4", "Why compare treatment to control?", ["To attribute differences to the treatment", "To save time", "To avoid replicates", "To add figures"], 0, "Controls give a baseline.")
+quiz("sf4qb4", "Why compare treatment to control?", ["To avoid replicates", "To add figures", "To save time", "To attribute differences to the treatment"], 3, "Controls give a baseline.")
 ```
 
 ```{ojs}
 //| echo: false
-quiz("sf4qb5", "Competing mechanisms are best compared by...", ["Which better fits all the evidence", "Which is shorter", "Which is newer", "Which is louder"], 0, "Fit to evidence decides.")
+quiz("sf4qb5", "Competing mechanisms are best compared by...", ["Which is shorter", "Which is newer", "Which is louder", "Which better fits all the evidence"], 3, "Fit to evidence decides.")
 ```
 
 ## Group challenge: Figure Detectives and Mechanism Tribunal

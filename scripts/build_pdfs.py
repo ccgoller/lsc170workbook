@@ -124,7 +124,7 @@ def main():
                 new_yaml = re.sub(r'^title:.*\n?', '', m_yaml.group(1), flags=re.M).strip()
                 header_yaml = f"---\n{new_yaml}\n---\n\n" if new_yaml else ""
             else:
-                m_h1 = re.match(r"^\s*#\s+(.+?)(?:\s*\{\.unnumbered\})?\s*\n", raw_txt)
+                m_h1 = re.match(r"^\s*#{1,2}\s+(.+?)(?:\s*\{\.unnumbered\})?\s*\n", raw_txt)
                 if m_h1:
                     page_title = m_h1.group(1).strip()
                     body_txt = raw_txt[m_h1.end():]

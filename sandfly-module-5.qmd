@@ -63,22 +63,22 @@ quiz("sf5qa1", "R0 below 1 means...", ["An outbreak tends to fade", "An outbreak
 
 ```{ojs}
 //| echo: false
-quiz("sf5qa2", "R0 is...", ["Average new infections per infection", "The number of flies", "A lab method", "A gene"], 0, "It summarizes transmission potential.")
+quiz("sf5qa2", "R0 is...", ["The number of flies", "A lab method", "A gene", "Average new infections per infection"], 3, "It summarizes transmission potential.")
 ```
 
 ```{ojs}
 //| echo: false
-quiz("sf5qa3", "Why audit assumptions?", ["Outputs depend on them", "They are never wrong", "They replace data", "They are decorative"], 0, "Weak assumptions weaken conclusions.")
+quiz("sf5qa3", "Why audit assumptions?", ["They are never wrong", "They replace data", "Outputs depend on them", "They are decorative"], 2, "Weak assumptions weaken conclusions.")
 ```
 
 ```{ojs}
 //| echo: false
-quiz("sf5qa4", "Lab results may not transfer to the field because...", ["Conditions differ", "Labs are never accurate", "Fields have no insects", "Models are random"], 0, "Context matters.")
+quiz("sf5qa4", "Lab results may not transfer to the field because...", ["Models are random", "Labs are never accurate", "Conditions differ", "Fields have no insects"], 2, "Context matters.")
 ```
 
 ```{ojs}
 //| echo: false
-quiz("sf5qa5", "A #Limit annotation flags...", ["A constraint on interpretation", "A strength", "A new term", "A citation"], 0, "Limits shape confidence.")
+quiz("sf5qa5", "A #Limit annotation flags...", ["A strength", "A constraint on interpretation", "A new term", "A citation"], 1, "Limits shape confidence.")
 ```
 
 ### Part B
@@ -90,7 +90,7 @@ quiz("sf5qb1", "In a model figure, first identify...", ["Inputs, output and the 
 
 ```{ojs}
 //| echo: false
-quiz("sf5qb2", "If an intervention lowers R0, transmission...", ["Is reduced", "Increases", "Is unchanged", "Stops always"], 0, "Lower R0 means less spread.")
+quiz("sf5qb2", "If an intervention lowers R0, transmission...", ["Is reduced", "Is unchanged", "Stops always", "Increases"], 0, "Lower R0 means less spread.")
 ```
 
 ```{ojs}
@@ -100,12 +100,12 @@ quiz("sf5qb3", "A field advisory brief should...", ["Give evidence-based recomme
 
 ```{ojs}
 //| echo: false
-quiz("sf5qb4", "Sensitivity of R0 to a parameter shows...", ["How much the result changes when it changes", "The parameter is true", "The model is wrong", "Nothing"], 0, "It reveals influential inputs.")
+quiz("sf5qb4", "Sensitivity of R0 to a parameter shows...", ["The parameter is true", "How much the result changes when it changes", "The model is wrong", "Nothing"], 1, "It reveals influential inputs.")
 ```
 
 ```{ojs}
 //| echo: false
-quiz("sf5qb5", "Which is a model assumption?", ["A fixed biting rate", "A measured figure panel", "A title", "A reference"], 0, "Fixed inputs are often assumptions.")
+quiz("sf5qb5", "Which is a model assumption?", ["A measured figure panel", "A fixed biting rate", "A title", "A reference"], 1, "Fixed inputs are often assumptions.")
 ```
 
 ## Group challenge: Field Advisory Brief and R0 Lab

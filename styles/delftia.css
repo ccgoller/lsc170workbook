@@ -7,12 +7,12 @@
    - WCAG 2.1 AA/AAA contrast, visible dual-ring :focus-visible, reduced motion
    ========================================================================== */
 
-.dlf-page {
+:root {
   --dlf-bg: #ffffff;
   --dlf-surface: #ffffff;
   --dlf-surface-alt: #f8f9fa;
   --dlf-border: #4a4a4a;
-  --dlf-border-subtle: #c8d0d8;
+  --dlf-border-subtle: #767e86;
   --dlf-ink: #24272b;
   --dlf-heading: #4a4a4a;
   --dlf-muted: #54595f;
@@ -25,16 +25,15 @@
   --dlf-ok: #176334;
   --dlf-ok-soft: #eaf6ed;
   --dlf-track: #e9ecef;
-  color: var(--dlf-ink);
 }
 
-body.quarto-dark .dlf-page,
-[data-bs-theme="dark"] .dlf-page {
+body.quarto-dark,
+[data-bs-theme="dark"] {
   --dlf-bg: #171a1d;
   --dlf-surface: #24292e;
   --dlf-surface-alt: #1d2227;
   --dlf-border: #cbd1d7;
-  --dlf-border-subtle: #4a525a;
+  --dlf-border-subtle: #868f98;
   --dlf-ink: #f1f3f5;
   --dlf-heading: #ffffff;
   --dlf-muted: #c2c9d1;
@@ -54,30 +53,9 @@ body.quarto-dark .dlf-page,
 }
 
 /* ==========================================================================
-   1. Sticky Top Reading Progress Bar (sits cleanly beneath #quarto-header)
+   1. Workbook-Aligned Fallback Classes (.create-step, .quiz-q, .takeaways)
    ========================================================================== */
-.dlf-reading-progress {
-  position: fixed;
-  top: var(--dlf-header-bottom, 0px);
-  left: 0;
-  width: 100%;
-  height: 7px;
-  z-index: 1025;
-  background-color: var(--dlf-track);
-  border-bottom: 1px solid var(--dlf-border-subtle);
-}
-
-.dlf-reading-progress-fill {
-  height: 100%;
-  width: 0%;
-  background-color: var(--dlf-crimson);
-  transition: width 0.12s linear;
-}
-
-/* ==========================================================================
-   2. Workbook-Aligned Fallback Classes (.create-step, .quiz-q, .takeaways)
-   ========================================================================== */
-.dlf-page .create-step {
+#quarto-document-content .create-step {
   background-color: var(--dlf-surface);
   border: 2px solid var(--dlf-border);
   border-left: 6px solid var(--dlf-crimson);
@@ -86,14 +64,14 @@ body.quarto-dark .dlf-page,
   margin: 1rem 0;
 }
 
-.dlf-page .create-step h3,
-.dlf-page .create-step .h3 {
+#quarto-document-content .create-step h3,
+#quarto-document-content .create-step .h3 {
   color: var(--dlf-crimson);
   margin-top: 0;
   font-size: 1.18rem;
 }
 
-.dlf-page .quiz-q {
+#quarto-document-content .quiz-q {
   background-color: var(--dlf-surface);
   border: 2px dashed var(--dlf-crimson);
   border-radius: 10px;
@@ -102,7 +80,7 @@ body.quarto-dark .dlf-page,
   min-width: 0;
 }
 
-.dlf-page .quiz-legend {
+#quarto-document-content .quiz-legend {
   font-size: 1rem;
   font-weight: 700;
   float: none;
@@ -112,12 +90,12 @@ body.quarto-dark .dlf-page,
   color: var(--dlf-ink);
 }
 
-.dlf-page .quiz-legend p {
+#quarto-document-content .quiz-legend p {
   display: inline;
   margin: 0;
 }
 
-.dlf-page .quiz-option {
+#quarto-document-content .quiz-option {
   display: flex;
   align-items: flex-start;
   gap: 0.55rem;
@@ -127,11 +105,11 @@ body.quarto-dark .dlf-page,
   color: var(--dlf-ink);
 }
 
-.dlf-page .quiz-option:hover {
+#quarto-document-content .quiz-option:hover {
   background-color: var(--dlf-surface-alt);
 }
 
-.dlf-page .quiz-option input {
+#quarto-document-content .quiz-option input {
   width: 1.15rem;
   height: 1.15rem;
   margin-top: 0.25rem;
@@ -139,7 +117,7 @@ body.quarto-dark .dlf-page,
   accent-color: var(--dlf-crimson);
 }
 
-.dlf-page .quiz-feedback {
+#quarto-document-content .quiz-feedback {
   font-weight: 600;
   margin-top: 0.55rem;
   padding: 0.55rem 0.8rem;
@@ -149,40 +127,40 @@ body.quarto-dark .dlf-page,
   line-height: 1.55;
 }
 
-.dlf-page .quiz-feedback p {
+#quarto-document-content .quiz-feedback p {
   display: inline;
   margin: 0;
 }
 
-.dlf-page .quiz-feedback:empty {
+#quarto-document-content .quiz-feedback:empty {
   display: none;
 }
 
-.dlf-page .quiz-feedback.ok {
+#quarto-document-content .quiz-feedback.ok {
   color: var(--dlf-ok);
 }
 
-.dlf-page .quiz-feedback.no {
+#quarto-document-content .quiz-feedback.no {
   color: var(--dlf-crimson);
 }
 
-.dlf-page .takeaways {
+#quarto-document-content .takeaways {
   background-color: var(--dlf-surface);
   border: 2px solid var(--dlf-border);
-  border-left: 8px solid var(--dlf-gold-accent);
+  border-left: 8px solid var(--dlf-gold);
   border-radius: 8px;
   padding: 0.7rem 1.15rem;
   margin: 1.5rem 0;
 }
 
-.dlf-page .takeaways h3,
-.dlf-page .takeaways .h3 {
+#quarto-document-content .takeaways h3,
+#quarto-document-content .takeaways .h3 {
   margin-top: 0.25rem;
   font-size: 1.2rem;
 }
 
 /* ==========================================================================
-   3. Chapter To-Do Checklist & Visual Progress Bar
+   2. Chapter To-Do Checklist & Visual Progress Bar
    ========================================================================== */
 .dlf-todo-progress-row {
   display: flex;
@@ -217,7 +195,7 @@ body.quarto-dark .dlf-page,
 }
 
 /* ==========================================================================
-   4. Clean Workbook Cards & Buttons
+   3. Clean Workbook Cards & Buttons
    ========================================================================== */
 .dlf-box {
   background-color: var(--dlf-surface);
@@ -225,6 +203,7 @@ body.quarto-dark .dlf-page,
   border-radius: 12px;
   padding: 1.1rem 1.25rem;
   margin: 1.2rem 0;
+  min-width: 0;
 }
 
 .dlf-box-header {
@@ -253,6 +232,7 @@ body.quarto-dark .dlf-page,
   font-family: inherit;
   font-size: 0.88rem;
   font-weight: 700;
+  min-height: 40px;
   padding: 0.42rem 0.85rem;
   border-radius: 8px;
   border: 2px solid var(--dlf-border);
@@ -285,6 +265,15 @@ body.quarto-dark .dlf-page,
   color: #ffffff;
 }
 
+.dlf-btn.is-primary:hover:not(:disabled),
+.dlf-pill-btn.is-active:hover:not(:disabled),
+.dlf-btn.is-primary:focus-visible,
+.dlf-pill-btn.is-active:focus-visible {
+  background-color: #8f1317;
+  border-color: #8f1317;
+  color: #ffffff;
+}
+
 body.quarto-dark .dlf-btn.is-primary,
 [data-bs-theme="dark"] .dlf-btn.is-primary,
 body.quarto-dark .dlf-pill-btn.is-active,
@@ -292,13 +281,27 @@ body.quarto-dark .dlf-pill-btn.is-active,
   color: #171a1d;
 }
 
+body.quarto-dark .dlf-btn.is-primary:hover:not(:disabled),
+[data-bs-theme="dark"] .dlf-btn.is-primary:hover:not(:disabled),
+body.quarto-dark .dlf-pill-btn.is-active:hover:not(:disabled),
+[data-bs-theme="dark"] .dlf-pill-btn.is-active:hover:not(:disabled),
+body.quarto-dark .dlf-btn.is-primary:focus-visible,
+[data-bs-theme="dark"] .dlf-btn.is-primary:focus-visible,
+body.quarto-dark .dlf-pill-btn.is-active:focus-visible,
+[data-bs-theme="dark"] .dlf-pill-btn.is-active:focus-visible {
+  background-color: #ffc4c6;
+  border-color: #ffc4c6;
+  color: #171a1d;
+}
+
 .dlf-btn-link {
   appearance: none;
   background: transparent;
-  border: 1px solid var(--dlf-border-subtle);
+  border: 1.5px solid var(--dlf-border-subtle);
   border-radius: 6px;
-  padding: 0.2rem 0.55rem;
-  font-size: 0.8rem;
+  min-height: 36px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--dlf-muted);
   cursor: pointer;
@@ -310,7 +313,7 @@ body.quarto-dark .dlf-pill-btn.is-active,
 }
 
 /* ==========================================================================
-   5. Interactive Cell Blueprint
+   4. Interactive Cell Blueprint
    ========================================================================== */
 .dlf-anatomy-svg {
   width: 100%;
@@ -356,13 +359,14 @@ body.quarto-dark .dlf-pill-btn.is-active,
 }
 
 /* ==========================================================================
-   6. Streamlined Discovery Timeline
+   5. Streamlined Discovery Timeline
    ========================================================================== */
 .dlf-tl-rail-wrap {
   position: relative;
   margin: 0.5rem 0 1rem 0;
   overflow-x: auto;
-  padding-bottom: 0.35rem;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.15rem 0 0.45rem 0;
 }
 
 .dlf-timeline-track {
@@ -377,6 +381,7 @@ body.quarto-dark .dlf-pill-btn.is-active,
   background-color: var(--dlf-surface-alt);
   border: 2px solid var(--dlf-border-subtle);
   border-radius: 8px;
+  min-height: 44px;
   padding: 0.45rem 0.35rem;
   text-align: center;
   cursor: pointer;
@@ -452,11 +457,11 @@ body.quarto-dark .dlf-timeline-step.is-active,
 }
 
 /* ==========================================================================
-   7. Filterable Six-Species Grid
+   6. Filterable Six-Species Grid
    ========================================================================== */
 .dlf-species-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(265px, 100%), 1fr));
   gap: 0.9rem;
   margin-top: 0.75rem;
 }
@@ -467,6 +472,7 @@ body.quarto-dark .dlf-timeline-step.is-active,
   border-top: 5px solid var(--dlf-crimson);
   border-radius: 10px;
   padding: 0.9rem 1rem;
+  min-width: 0;
 }
 
 .dlf-species-card h4 {
@@ -507,13 +513,17 @@ body.quarto-dark .dlf-timeline-step.is-active,
 }
 
 /* ==========================================================================
-   8. Virtual Gold Biomineralization Lab
+   7. Virtual Gold Biomineralization Lab
    ========================================================================== */
 .dlf-sim-layout {
   display: grid;
   grid-template-columns: minmax(240px, 1fr) minmax(280px, 1.35fr);
   gap: 1.1rem;
   align-items: start;
+}
+
+.dlf-sim-layout > * {
+  min-width: 0;
 }
 
 @media (max-width: 767.98px) {
@@ -527,6 +537,7 @@ body.quarto-dark .dlf-timeline-step.is-active,
   border-radius: 8px;
   padding: 0.7rem 0.8rem;
   margin-bottom: 0.8rem;
+  min-width: 0;
 }
 
 .dlf-fieldset legend {
@@ -560,10 +571,13 @@ body.quarto-dark .dlf-timeline-step.is-active,
   border-radius: 8px;
   padding: 0.5rem;
   background-color: var(--dlf-surface-alt);
+  min-width: 0;
+  overflow: hidden;
 }
 
 #dlf-gold-canvas {
   width: 100%;
+  max-width: 100%;
   height: 210px;
   display: block;
   border-radius: 6px;
@@ -594,12 +608,19 @@ body.quarto-dark .dlf-timeline-step.is-active,
   margin: 0.65rem 0;
 }
 
+@media (max-width: 480px) {
+  .dlf-metrics-row {
+    grid-template-columns: 1fr;
+  }
+}
+
 .dlf-metric-box {
   background-color: var(--dlf-surface-alt);
   border: 1px solid var(--dlf-border-subtle);
   border-radius: 6px;
   padding: 0.45rem 0.55rem;
   text-align: center;
+  min-width: 0;
 }
 
 .dlf-metric-label {
@@ -627,7 +648,6 @@ body.quarto-dark .dlf-timeline-step.is-active,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dlf-reading-progress-fill,
   .dlf-todo-bar-fill {
     transition: none !important;
   }

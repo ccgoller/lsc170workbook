@@ -1,5 +1,6 @@
 ---
 title: "Background on *Delftia*"
+pagetitle: "Background on Delftia"
 format:
   html:
     toc-depth: 3
@@ -9,8 +10,6 @@ format:
         <script src="scripts/workbook-progress.js"></script>
         <script src="scripts/delftia-interactive.js"></script>
 ---
-
-::: {.dlf-page}
 
 ## Chapter overview {#sec-overview}
 
@@ -60,7 +59,7 @@ By the end of this chapter, you should be able to:
     <span class="dlf-todo-status" id="dlf-todo-status" role="status" aria-live="polite" aria-atomic="true">0 of 5 complete (0%)</span>
     <button type="button" class="dlf-btn-link" id="dlf-todo-reset">Reset progress</button>
   </div>
-  <div class="dlf-todo-bar-track" id="dlf-todo-bar" role="progressbar" aria-labelledby="dlf-todo-status" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <div class="dlf-todo-bar-track" id="dlf-todo-bar" role="progressbar" aria-label="Chapter to-do list progress" aria-describedby="dlf-todo-status" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <div class="dlf-todo-bar-fill" id="dlf-todo-bar-fill"></div>
   </div>
 </fieldset>
@@ -188,7 +187,7 @@ Early bacteriologists grouped bacteria primarily by cell shape and carbon-utiliz
 :::
 
 ```{=html}
-<div class="dlf-tl-rail-wrap">
+<div class="dlf-tl-rail-wrap" tabindex="0" aria-label="Timeline milestones">
   <div class="dlf-timeline-track" role="tablist" aria-label="Delftia discovery timeline">
     <button type="button" class="dlf-timeline-step is-past" id="dlf-tl-1926" role="tab" aria-selected="false" aria-controls="dlf-tlp-1926" tabindex="-1" data-year="1926"><span class="dlf-timeline-year">1926</span><span class="dlf-timeline-label">Delft Soil</span></button>
     <button type="button" class="dlf-timeline-step is-past" id="dlf-tl-1987" role="tab" aria-selected="false" aria-controls="dlf-tlp-1987" tabindex="-1" data-year="1987"><span class="dlf-timeline-year">1987</span><span class="dlf-timeline-label">Comamonas</span></button>
@@ -362,7 +361,7 @@ Dissolved gold ions ($\text{Au}^{3+}$) are chemically reactive and lethal to mos
 ::: {.dlf-box}
 ::: {.dlf-box-header}
 ### Delftibactin gold detoxification assay
-[Conceptual classroom model of @johnston2013]{.dlf-hint-text}
+[Illustrative classroom model based on @johnston2013 — displayed viability and ion numbers are simulated]{.dlf-hint-text}
 :::
 
 ```{=html}
@@ -593,5 +592,3 @@ When *Delftia acidovorans* causes rare opportunistic infections, which antibioti
 - **Environmental Chemistry & One Health:** Other *Delftia* strains precipitate solid gold via **delftibactin** [@johnston2013], degrade 2,4-D and terephthalate [@hoffmann2003; @shigematsu2003], store biodegradable PHB/PHBV plastics [@loo2007; @chen2012], and rarely cause aminoglycoside-resistant opportunistic infections [@bilgin2015].
 
 Full citations are listed in the [References](references.qmd).
-
-:::

@@ -48,7 +48,7 @@ For every technique ask: What is the **variable**? What is the **control**? What
 - **What it is:** infecting insects with a parasite (*Plasmodium falciparum* in Section 1; *Leishmania major* in Section 2), then dissecting tissues to count parasite stages. In mosquitoes these include oocysts on the midgut and sporozoites in the salivary glands.
 - **What it measures:** infection prevalence (how many insects are infected) and intensity (how many parasites per insect).
 - **Typical controls:** untreated, infected insects; a different bacterium or a non-colonized group.
-- **Example (Section 2):** sand flies were infected with *L. major* by artificial membrane feeding. In one experiment infection prevalence was 30.9% in bacteria-fed flies versus 51.2% in controls (relative risk 0.65) [@cecilio2025].
+- **Example (Section 2):** @cecilio2025 infected *P. duboscqi* sand flies with *L. major* by artificial membrane feeding in laboratory assays and via direct feeding on active ear lesions of infected mice in the natural infection model. In the **natural infection model**, infection prevalence was 30.9% in bacteria-fed flies versus 51.2% in controls (relative risk 0.65) [@cecilio2025].
 - **Watch out for:** prevalence and intensity can change independently; report both.
 - **Resources:** CDC malaria life cycle [@cdc_malaria_lifecycle] (includes the mosquito stages: ookinete, oocyst, sporozoite); WHO leishmaniasis fact sheet [@who_leishmaniasis]; WHO malaria fact sheet [@who_malaria].
 
@@ -120,7 +120,7 @@ For every technique ask: What is the **variable**? What is the **control**? What
 
 C.R.E.A.T.E. method sources: [@hoskins2007; @hoskins2011; @teachcreate].
 
-## Add a new technique
+## Template: add a technique to your notes
 
 Copy this template under the appropriate heading:
 

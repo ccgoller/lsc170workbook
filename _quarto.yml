@@ -15,7 +15,7 @@ book:
     logo: "images/Microbial Superheroes course logo.png"
     logo-alt: "LSC 170: Microbial Superheroes home"
     pinned: false
-    collapse-below: lg
+    collapse-below: xl
     left:
       - text: "Home"
         href: index.qmd
@@ -63,6 +63,8 @@ book:
             href: appendix-methods.qmd
           - text: "References"
             href: references.qmd
+          - text: "About the author"
+            href: about.qmd
   page-navigation: true
   downloads: [pdf, epub]
   page-footer:
@@ -72,9 +74,7 @@ book:
         aria-label: "GitHub repository"
   chapters:
     - index.qmd
-    - about.qmd
     - background.qmd
-    - knowledge-checks.qmd
     - part: "Section 1: Delftia and Malaria"
       chapters:
         - module-1.qmd
@@ -94,6 +94,8 @@ book:
         - sandfly-module-5.qmd
         - sandfly-module-6.qmd
         - sandfly-module-7.qmd
+    - knowledge-checks.qmd
+    - about.qmd
   appendices:
     - appendix-methods.qmd
     - references.qmd
@@ -107,13 +109,11 @@ format:
     toc-title: "On this page"
     toc-depth: 2
     code-fold: false
+    code-copy: false
     link-external-icon: false
     lang: en
     number-sections: false
     search: true
-    include-before-body:
-      text: |
-        <a class="skip-link" href="#quarto-content">Skip to main content</a>
     include-after-body:
       text: |
         <script src="scripts/workbook-progress.js"></script>

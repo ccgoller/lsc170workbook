@@ -1,4 +1,4 @@
-# Welcome, Microbial Superheroes {.unnumbered}
+## Welcome, Microbial Superheroes {.unnumbered}
 
 ![](images/Microbial%20Superheroes%20course%20logo.png){fig-alt="Course logo showing a red, caped microscope surrounded by microbes" width=240}
 

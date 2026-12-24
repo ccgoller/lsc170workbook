@@ -58,7 +58,7 @@ Check that students describe the readout, not only the procedure.
 
 ```{ojs}
 //| echo: false
-quiz("sf3q1", "What does a control do?", ["Isolates the effect of the variable", "Proves the hypothesis", "Replaces the readout", "Adds replicates"], 0, "Controls give a baseline.")
+quiz("sf3q1", "What does a control do?", ["Proves the hypothesis", "Isolates the effect of the variable", "Replaces the readout", "Adds replicates"], 1, "Controls give a baseline.")
 ```
 
 ```{ojs}
@@ -73,12 +73,12 @@ quiz("sf3q3", "Infection load is best described as...", ["The amount of parasite
 
 ```{ojs}
 //| echo: false
-quiz("sf3q4", "A #Limit annotation notes...", ["A weakness or constraint of a method", "A strength", "A new idea", "A term"], 0, "Limits temper interpretation.")
+quiz("sf3q4", "A #Limit annotation notes...", ["A strength", "A new idea", "A weakness or constraint of a method", "A term"], 2, "Limits temper interpretation.")
 ```
 
 ```{ojs}
 //| echo: false
-quiz("sf3q5", "Why study methods before figures?", ["You cannot interpret data without knowing how it was made", "Figures are optional", "Methods are shorter", "Methods contain conclusions"], 0, "Methods determine what the data can show.")
+quiz("sf3q5", "Why study methods before figures?", ["Figures are optional", "Methods are shorter", "You cannot interpret data without knowing how it was made", "Methods contain conclusions"], 2, "Methods determine what the data can show.")
 ```
 
 ## Group challenge: Methods Market and Method Card
