@@ -66,6 +66,18 @@ By the end of this chapter, you should be able to:
 ```
 :::
 
+::: {.content-visible unless-format="html"}
+## Chapter to-do list
+
+*(Interactive progress saving is available in the online web workbook.)*
+
+- ☐ Explore the *Delftia* cell blueprint and LSC 170 workbook links
+- ☐ Step through the discovery and taxonomy timeline (1926–2025)
+- ☐ Compare the six recognized *Delftia* species across habitats
+- ☐ Test wild-type vs. $\Delta del$ mutant survival in the virtual gold lab
+- ☐ Complete the self-check questions and C.R.E.A.T.E. reflection notes
+:::
+
 <details>
 <summary>New to microbiology? Expand for a quick primer &amp; key terms</summary>
 
@@ -251,6 +263,19 @@ Comparing 61 *Delftia* genomes (median size **6.6 Mb**, up to **7.3 Mb**), @bhat
 :::
 :::
 
+::: {.content-visible unless-format="html"}
+### Timeline summary: a century of *Delftia* (1926–2025)
+
+- **1926 — Isolated in Delft:** L. E. den Dooren de Jong isolated an aerobic, motile, organic-acid-utilizing rod from soil in Delft, Netherlands, naming it *Pseudomonas acidovorans* [@wen1999].
+- **1987 — Reclassified as *Comamonas acidovorans*:** Tamaoka and colleagues used nucleic acid hybridization and chemotaxonomic markers to transfer the lineage out of *Pseudomonas* [@wen1999].
+- **1999 — Genus *Delftia* established:** Using 16S rRNA gene sequencing across *Comamonadaceae*, @wen1999 placed *D. acidovorans* ($\text{ATCC 15668}^{\text{T}}$) into its own genus honoring Delft's microbiology heritage.
+- **2003 & 2009 — *D. tsuruhatensis* and *D. lacustris*:** @shigematsu2003 described terephthalate-assimilating *D. tsuruhatensis* ($\text{T7}^{\text{T}}$) from activated sludge in Japan; @jorgensen2009 described peptidoglycan-degrading *D. lacustris* ($\text{332}^{\text{T}}$) from Lake Sjælsø, Denmark, and emended *D. tsuruhatensis*.
+- **2013 — Delftibactin & gold biomineralization:** @johnston2013 showed that *D. acidovorans* secretes the hybrid NRPS–PKS metallophore delftibactin to reduce toxic soluble $\text{Au}^{3+}$ into inert solid $\text{Au}^0$ nanoparticles.
+- **2012–2017 — New biomes:** Descriptions of *D. litopenaei* from a Taiwanese shrimp pond [@chen2012], thermotolerant *D. deserti* from China's Turpan Desert [@li2015], and root-associated *D. rhizosphaerae* from Spain [@carro2017] expanded the genus to six validly published species.
+- **2022 — Two clades & open pan-genome:** Comparing 61 genomes (median 6.6 Mb, up to 7.3 Mb), @bhat2022 found two major clades (98.3% mean ANI within *D. lacustris* / *D. tsuruhatensis*) and an open pan-genome of 28,430 genes around 884 universal core genes.
+- **2023–2025 — *D. tsuruhatensis* TC1 blocks vector-borne parasites:** @huang2023 showed TC1 suppresses *Plasmodium falciparum* in *Anopheles* mosquitoes via secreted harmane, and @cecilio2025 showed TC1 disrupts *Leishmania major* transmission in *Phlebotomus duboscqi* sand flies via midgut dysbiosis.
+:::
+
 ## Six recognized *Delftia* species {#sec-species}
 
 Six species are currently validly published in the genus *Delftia* [@wen1999; @shigematsu2003; @jorgensen2009; @chen2012; @li2015; @carro2017]. Whole-genome comparisons indicate **98.3% mean average nucleotide identity (ANI)** within the *D. lacustris* / *D. tsuruhatensis* clade, consistent with those two named taxa representing a single genomic species [@bhat2022].
@@ -258,7 +283,9 @@ Six species are currently validly published in the genus *Delftia* [@wen1999; @s
 ::: {.dlf-box}
 ::: {.dlf-box-header}
 ### Species explorer
+::: {.content-visible when-format="html"}
 [Filter species by isolation habitat]{.dlf-hint-text}
+:::
 :::
 
 ::: {.content-visible when-format="html"}
@@ -276,7 +303,7 @@ Six species are currently validly published in the genus *Delftia* [@wen1999; @s
 
 ::: {.dlf-species-grid}
 ::: {.dlf-species-card data-clade-card="env"}
-[Soil & Roots]{.dlf-tag} [Type species]{.dlf-tag .dlf-tag-focus}
+[Soil & Roots]{.dlf-tag}[ · ]{.content-visible unless-format="html"}[Type species]{.dlf-tag .dlf-tag-focus}
 
 #### *Delftia acidovorans*
 [$\text{ATCC 15668}^{\text{T}}$ · ~66–67% G+C · @wen1999]{.dlf-species-meta}
@@ -286,7 +313,7 @@ Six species are currently validly published in the genus *Delftia* [@wen1999; @s
 :::
 
 ::: {.dlf-species-card data-clade-card="ww"}
-[Sludge, Lake & Vectors]{.dlf-tag} [LSC 170 Focus]{.dlf-tag .dlf-tag-focus}
+[Sludge, Lake & Vectors]{.dlf-tag}[ · ]{.content-visible unless-format="html"}[LSC 170 Focus]{.dlf-tag .dlf-tag-focus}
 
 #### *Delftia tsuruhatensis*
 [$\text{T7}^{\text{T}}$ · 66.2 mol% G+C · @shigematsu2003]{.dlf-species-meta}
@@ -433,6 +460,20 @@ Dissolved gold ions ($\text{Au}^{3+}$) are chemically reactive and lethal to mos
 </div>
 ```
 :::
+:::
+
+::: {.content-visible unless-format="html"}
+### Illustrative summary of the gold detoxification model
+
+*Simulated classroom-model values based on @johnston2013 (not empirical measurements from the paper). Explore the interactive simulation online at [background.html#sec-gold-lab](https://ccgoller.github.io/lsc170workbook/background.html#sec-gold-lab).*
+
+| Genotype | Dissolved Au³⁺ | Viability | Extracellular Au⁰ | Free Soluble Au³⁺ | Summary |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Wild-type or $\Delta del$ | 0 μM | 99% | 0 NPs | 0 μM | Control: both strains grow normally without toxic dissolved gold. |
+| Wild-type (delftibactin⁺) | 50 μM | 96% | Active halo | < 5 μM | Secreted delftibactin chelates and reduces Au³⁺ into inert Au⁰ nanoparticles. |
+| Wild-type (delftibactin⁺) | 200 μM | 89% | Dense Au⁰ halo | < 18 μM | High-stress detoxification sequesters Au³⁺ extracellularly as solid Au⁰. |
+| $\Delta del$ mutant (delftibactin⁻) | 50 μM | 28% | None | 48 μM | Cannot precipitate Au³⁺ extracellularly; suffers gold toxicity. |
+| $\Delta del$ mutant (delftibactin⁻) | 200 μM | < 3% | None | 196 μM | High soluble Au³⁺ overwhelms mutant with severe loss of viability. |
 :::
 
 ## Capabilities and One Health {#sec-capabilities}
@@ -583,6 +624,55 @@ When *Delftia acidovorans* causes rare opportunistic infections, which antibioti
   </div>
 </div>
 ```
+:::
+
+::: {.content-visible unless-format="html"}
+## Knowledge checks and reflection
+
+Answer these self-check questions before moving into [Module 1](module-1.qmd). *(Use the interactive web workbook at [background.html#sec-check](https://ccgoller.github.io/lsc170workbook/background.html#sec-check) for instant feedback and saved notes.)*
+
+**Knowledge check 1:** How does *Delftia tsuruhatensis* strain TC1 suppress *Plasmodium falciparum* in *Anopheles* mosquitoes compared with *Leishmania major* in *Phlebotomus* sand flies [@huang2023; @cecilio2025]?
+
+- **A.** It kills both insect vectors immediately after a blood meal.
+- **B.** It inhibits *Plasmodium* in mosquitoes via secreted **harmane**, whereas in sand flies it disrupts *Leishmania* indirectly by inducing **midgut dysbiosis**.
+- **C.** It uses CRISPR to edit mosquito and sand fly salivary gland genes.
+- **D.** It forms dormant endospores that physically block the insect proboscis.
+
+**Knowledge check 2:** In @johnston2013, why does a delftibactin-deficient mutant ($\Delta del$) fail to survive high concentrations of dissolved $\text{Au}^{3+}$?
+
+- **A.** It requires dissolved gold ions as an essential cofactor for aerobic respiration.
+- **B.** It cannot secrete delftibactin to chelate and reduce toxic soluble $\text{Au}^{3+}$ into inert extracellular $\text{Au}^0$ nanoparticles.
+- **C.** Its polar flagella dissolve whenever gold ions are absent.
+- **D.** It converts into a Gram-positive coccus under heavy-metal stress.
+
+**Knowledge check 3:** Why did @wen1999 reclassify *Comamonas* (formerly *Pseudomonas*) *acidovorans* into the new genus *Delftia*?
+
+- **A.** 16S rRNA gene phylogenetic analysis showed it formed a distinct lineage separate from *Comamonas terrigena* within *Comamonadaceae*.
+- **B.** Electron microscopy revealed a membrane-enclosed eukaryotic nucleus.
+- **C.** It lost its Gram-negative outer membrane in laboratory culture.
+- **D.** Whole-genome sequencing in 1926 proved it was identical to *Escherichia coli*.
+
+**Knowledge check 4:** Comparative genomics across 61 *Delftia* genomes found **884 universal core genes** within an **open pan-genome of 28,430 genes** [@bhat2022]. What does this indicate?
+
+- **A.** Every *Delftia* strain carries the exact same metabolic genes.
+- **B.** *Delftia* has one of the smallest known bacterial genomes (< 1 Mb).
+- **C.** Extensive genomic plasticity and horizontal gene transfer allow strains to acquire specialized accessory traits across diverse habitats.
+- **D.** *Delftia* can only grow inside sterile laboratory media.
+
+**Knowledge check 5:** When *Delftia acidovorans* causes rare opportunistic infections, which antibiotic class is often **resistant** and unreliable for empiric monotherapy [@bilgin2015]?
+
+- **A.** Carbapenems
+- **B.** Piperacillin-tazobactam
+- **C.** Aminoglycosides
+- **D.** Expanded-spectrum cephalosporins
+
+**Reflection / Notes:** C.R.E.A.T.E. reflection — Consider & Think of the next experiment: Write one question or hypothesis about *Delftia tsuruhatensis* TC1 as you begin Section 1 or Section 2.
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
+
+\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 :::
 
 ### Key takeaways {.takeaways}

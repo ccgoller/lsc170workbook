@@ -2,6 +2,12 @@
 
 Jump straight to the self-check questions for each module. Answers give instant feedback and you can retry as often as you like.
 
+## Background
+
+| Chapter | Questions | Direct link |
+|---|---|---|
+| [Background on *Delftia*](background.qmd) | 5 | [Go to knowledge check](background.qmd#sec-check) |
+
 ## Section 1: *Delftia* and malaria
 
 The questions are placed within each module, next to the text they review.

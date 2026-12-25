@@ -119,7 +119,13 @@ format:
         <script src="scripts/workbook-progress.js"></script>
   pdf:
     documentclass: scrbook
+    lang: en
     toc: true
+    filters:
+      - filters/print-ojs.lua
     include-in-header: styles/lsc170-pdf.tex
   epub:
+    lang: en
     toc: true
+    filters:
+      - filters/print-ojs.lua

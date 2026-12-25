@@ -39,7 +39,7 @@ For every technique ask: What is the **variable**? What is the **control**? What
 - **What it is:** giving mosquitoes or sand flies a bacterial suspension, the bacterium-free culture supernatant, or a purified compound in sugar or a blood meal, at a chosen time before or after infection.
 - **What it measures:** whether the bacterium, or something it secretes, changes infection.
 - **Typical controls:** insects fed sugar or medium only; supernatant versus live bacteria to separate secreted factors from live colonization.
-- **Example (Section 2):** @cecilio2025 fed *P. duboscqi* sand flies about 10^8 CFU/ml bacteria in 5% sucrose on cotton rolls for 24 h, at 1 week or 24 h before infection, or 5 or 8 days after. Comparisons included live versus dead TC1, GFP-labeled TC1, bacterium-free supernatant, *E. coli* and a bacterium isolated from sand fly midguts.
+- **Example (Section 2):** @cecilio2025 fed *P. duboscqi* sand flies about 10^8^ CFU/ml bacteria in 5% sucrose on cotton rolls for 24 h, at 1 week or 24 h before infection, or 5 or 8 days after. Comparisons included live versus dead TC1, GFP-labeled TC1, bacterium-free supernatant, *E. coli* and a bacterium isolated from sand fly midguts.
 - **Watch out for:** timing (before or after infection) can change the result, so Cecilio et al. varied it.
 - **Resources:** the Methods sections of @huang2023 and @cecilio2025 (see References).
 

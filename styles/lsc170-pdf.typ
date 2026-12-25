@@ -23,7 +23,9 @@
   let is-tip = (
     icon_color == rgb("#1A8A3E")
       or icon_color == rgb("#0C6B2E")
+      or icon_color == rgb("#00A047")
       or icon_color == rgb("#E67E22")
+      or icon_color == rgb("#EB9113")
       or icon_color == rgb("#C07000")
   )
   let accent = if is-tip { lsc-gold } else { lsc-red }
@@ -67,7 +69,7 @@
       inset: 24pt,
       [
         #align(center)[
-          #image("images/Microbial-Superheroes-course-logo.png", width: 1.4in)
+          #image("images/Microbial-Superheroes-course-logo.png", width: 1.4in, alt: "LSC 170: Microbial Superheroes course logo")
           #v(12pt)
           #text(font: "Roboto", size: 10pt, weight: "bold", fill: lsc-gold, tracking: 0.08em)[
             LSC 170: MICROBIAL SUPERHEROES · COURSE WORKBOOK
@@ -101,7 +103,7 @@
           columns: (auto, 1fr),
           gutter: 12pt,
           align: horizon,
-          image("images/Microbial-Superheroes-course-logo.png", width: 0.72in),
+          image("images/Microbial-Superheroes-course-logo.png", width: 0.72in, alt: "LSC 170: Microbial Superheroes course logo"),
           [
             #text(font: "Roboto", size: 8.5pt, weight: "bold", fill: lsc-gold, tracking: 0.06em)[
               LSC 170: MICROBIAL SUPERHEROES
@@ -123,6 +125,7 @@
   font: ("Roboto", "Helvetica Neue", "Arial"),
   size: 10.5pt,
   fill: lsc-ink,
+  lang: "en",
 )
 
 #set par(

@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "_book" / "pdfs"
+BASE_URL = "https://ccgoller.github.io/lsc170workbook"
 
 PAGES = [
     "index.qmd",
@@ -56,6 +57,23 @@ def run_quarto(cmd, cwd):
         raise RuntimeError(f"Command failed: {' '.join(cmd)}\n{res.stdout}\n{res.stderr}")
 
 
+def rewrite_qmd_links(text: str, base_url: str = BASE_URL) -> str:
+    """Convert internal .qmd links into working absolute web workbook URLs for PDFs."""
+    def _repl(m):
+        target_qmd, anchor = m.group(1), m.group(2) or ""
+        stem = target_qmd[:-4]
+        return f"]({base_url}/{stem}.html{anchor})"
+    return re.sub(r"\]\(([a-zA-Z0-9_-]+\.qmd)(#[^)]*)?\)", _repl, text)
+
+
+def typst_escape(text: str) -> str:
+    return text.replace("\\", "\\\\").replace('"', '\\"')
+
+
+def has_citations(text: str) -> bool:
+    return bool(re.search(r"(?<![a-zA-Z0-9_])@[a-zA-Z][a-zA-Z0-9_-]*", text))
+
+
 def sanitize_copy(proj_dir: Path):
     """Replace space-containing image paths in temp copies so Typst resolves them cleanly."""
     images_dir = proj_dir / "images"
@@ -98,6 +116,10 @@ def main():
             "bibliography: references.bib\n"
             "format:\n"
             "  typst:\n"
+            "    lang: en\n"
+            "    citeproc: true\n"
+            "    filters:\n"
+            "      - filters/print-ojs.lua\n"
             "    mainfont: Roboto\n"
             "    fontsize: 10.5pt\n"
             "    linkcolor: \"#B8191F\"\n"
@@ -111,7 +133,7 @@ def main():
             stem = Path(page).stem
             qmd_path = proj / page
             raw_txt = qmd_path.read_text(encoding="utf-8")
-            # Extract title from YAML front matter or first H1 so our styled banner shows it
+            # Extract title from YAML front matter or first heading so our styled banner shows it
             m_yaml = re.match(r"^---\s*\n(.*?)\n---\s*\n", raw_txt, re.S)
             page_title = stem.replace("-", " ").title()
             body_txt = raw_txt
@@ -131,9 +153,15 @@ def main():
                 header_yaml = ""
 
             typ_title = page_title.replace("*", "")
+            doc_title = typst_escape(f"{typ_title} — LSC 170: Microbial Superheroes")
+            body_txt = rewrite_qmd_links(body_txt)
+            if page != "references.qmd" and "{#refs}" not in body_txt and has_citations(body_txt):
+                body_txt = body_txt.rstrip() + "\n\n## References\n\n::: {#refs}\n:::\n"
+
             banner = (
                 "```{=typst}\n"
-                f'#lsc-title-banner(title: "{typ_title}", is-section: false)\n'
+                f'#set document(title: "{doc_title}", author: "Carlos C. Goller")\n'
+                f'#lsc-title-banner(title: "{typst_escape(typ_title)}", is-section: false)\n'
                 "```\n\n"
             )
             qmd_path.write_text(header_yaml + banner + body_txt, encoding="utf-8")
@@ -153,13 +181,16 @@ def main():
             ignore=shutil.ignore_patterns("_book", ".quarto", ".git", ".licenses"),
         )
         sanitize_copy(proj)
-        base_url = "https://ccgoller.github.io/lsc170workbook"
         (proj / "_quarto.yml").write_text(
             "project:\n"
             "  type: default\n"
             "bibliography: references.bib\n"
             "format:\n"
             "  typst:\n"
+            "    lang: en\n"
+            "    citeproc: true\n"
+            "    filters:\n"
+            "      - filters/print-ojs.lua\n"
             "    mainfont: Roboto\n"
             "    fontsize: 10.5pt\n"
             "    linkcolor: \"#B8191F\"\n"
@@ -172,10 +203,12 @@ def main():
         )
         for sec_slug, cfg in SECTIONS.items():
             print(f"Rendering section PDF: {sec_slug}.pdf")
-            in_section = set(cfg["chapters"])
+            sec_title = cfg["title"]
+            doc_title = typst_escape(f"{sec_title} — LSC 170: Microbial Superheroes")
             parts = [
                 "```{=typst}\n"
-                f'#lsc-title-banner(title: "{cfg["title"]}", subtitle: "Combined Section Modules", is-section: true)\n'
+                f'#set document(title: "{doc_title}", author: "Carlos C. Goller")\n'
+                f'#lsc-title-banner(title: "{typst_escape(sec_title)}", subtitle: "Combined Section Modules", is-section: true)\n'
                 "```\n\n"
             ]
             for qmd_name in cfg["chapters"]:
@@ -188,18 +221,18 @@ def main():
                     if ym:
                         ch_title = ym.group(1)
                     body = txt[m_yaml.end():]
-                def _repl(m):
-                    target_qmd, anchor = m.group(1), m.group(2) or ""
-                    stem = target_qmd[:-4]
-                    return f"]({base_url}/{stem}.html{anchor})"
-                body = re.sub(r"\]\(([a-zA-Z0-9_-]+\.qmd)(#[^)]*)?\)", _repl, body)
+                body = rewrite_qmd_links(body)
                 if ch_title:
                     parts.append(f"# {ch_title}\n\n{body}\n")
                 else:
                     parts.append(f"{body}\n")
 
+            sec_body = "\n\n".join(parts)
+            if has_citations(sec_body):
+                sec_body = sec_body.rstrip() + "\n\n# References\n\n::: {#refs}\n:::\n"
+
             sec_qmd = proj / f"{sec_slug}.qmd"
-            sec_qmd.write_text("\n\n".join(parts), encoding="utf-8")
+            sec_qmd.write_text(sec_body, encoding="utf-8")
             run_quarto(["quarto", "render", sec_qmd.name, "--to", "typst"], cwd=proj)
             pdf_src = proj / f"{sec_slug}.pdf"
             if not pdf_src.exists():
