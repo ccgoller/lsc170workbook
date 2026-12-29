@@ -6,7 +6,7 @@ This interactive workbook accompanies **LSC 170: Microbial Superheroes**. Each m
 the **C.R.E.A.T.E.** method to read and understand primary scientific literature,
 with the bacterium *Delftia tsuruhatensis* TC1 as our running example. Section 1 follows TC1 and malaria in mosquitoes; Section 2 follows TC1 and *Leishmania* in sand flies.
 
-Learn more about [the author](about.qmd).
+Learn more about [the author, contact info, open license, and suggested citation](about.qmd).
 
 ::: {.callout-tip}
 ## How to use this book

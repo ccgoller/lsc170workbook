@@ -71,7 +71,9 @@ def typst_escape(text: str) -> str:
 
 
 def has_citations(text: str) -> bool:
-    return bool(re.search(r"(?<![a-zA-Z0-9_])@[a-zA-Z][a-zA-Z0-9_-]*", text))
+    stripped = re.sub(r"```.*?```", "", text, flags=re.S)
+    stripped = re.sub(r"`[^`]*`", "", stripped)
+    return bool(re.search(r"(?<![a-zA-Z0-9_])@[a-zA-Z][a-zA-Z0-9_-]*", stripped))
 
 
 def sanitize_copy(proj_dir: Path):

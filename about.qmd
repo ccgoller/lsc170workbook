@@ -1,4 +1,4 @@
-# About the Author {.unnumbered}
+# About {.unnumbered}
 
 ::: {.about-author}
 ::: {.about-photo}
@@ -51,3 +51,41 @@ B.S. in Biology and Biotechnology, August 1998 - May 2002
 - [LinkedIn Profile](https://linkedin.com/in/ccgoller)
 :::
 :::
+
+## Contact {#sec-contact}
+
+- **Email:** [ccgoller@ncsu.edu](mailto:ccgoller@ncsu.edu)
+- **Affiliation:** Department of Biological Sciences, North Carolina State University, Raleigh, NC
+- **Feedback & Corrections:** Please report typos, accessibility issues, or suggestions through [GitHub Issues](https://github.com/ccgoller/lsc170workbook/issues), or explore the source repository at [github.com/ccgoller/lsc170workbook](https://github.com/ccgoller/lsc170workbook).
+
+## Open License {#sec-license}
+
+The original text, learning activities, and code in *LSC 170: Microbial Superheroes — Course Workbook* are dedicated to the public domain under the **Creative Commons CC0 1.0 Universal (Public Domain Dedication)** license.
+
+- **License summary:** [Creative Commons CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/)
+- **Full legal text:** [LICENSE file on GitHub](https://github.com/ccgoller/lsc170workbook/blob/main/LICENSE)
+
+Under CC0 1.0, you are free to copy, modify, distribute, and adapt this workbook for teaching, learning, or any other purpose without asking permission. While attribution is not legally required under CC0, citing the workbook using the suggested citation below is appreciated.
+
+::: {.callout-note}
+## Third-party content
+Primary scientific articles, figures, and external resources cited or linked throughout this workbook — including articles by Huang et al. (2023) and Cecilio et al. (2025) — are **not** covered by the CC0 1.0 dedication. They remain under their respective authors' and publishers' copyrights and licenses.
+:::
+
+## Suggested Citation {#sec-citation}
+
+If you use or adapt this workbook in your course, research, or project, please consider citing it as:
+
+> Goller, C. C. (2026). *LSC 170: Microbial Superheroes — Course Workbook*. North Carolina State University. <https://ccgoller.github.io/lsc170workbook/> (short link: <https://go.ncsu.edu/lsc170>; source: <https://github.com/ccgoller/lsc170workbook>)
+
+```bibtex
+@misc{goller2026lsc170,
+  author       = {Goller, Carlos C.},
+  title        = {LSC 170: Microbial Superheroes --- Course Workbook},
+  year         = {2026},
+  publisher    = {North Carolina State University},
+  howpublished = {\url{https://ccgoller.github.io/lsc170workbook/}},
+  note         = {Open educational resource dedicated to the public domain under CC0 1.0 Universal. Source: https://github.com/ccgoller/lsc170workbook}
+}
+```
+

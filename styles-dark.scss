@@ -534,5 +534,25 @@ fieldset.quiz-q { min-width: 0; }
   color: $ink;
 }
 
+/* Wrap long unbroken URLs on narrow viewports without causing page overflow */
+main p, main li, main blockquote {
+  overflow-wrap: anywhere;
+}
+
+/* High-contrast footer and previous/next page navigation links */
+.page-navigation .nav-page a,
+.nav-footer .nav-link,
+.nav-footer a {
+  color: $charcoal;
+}
+.page-navigation .nav-page a:hover,
+.page-navigation .nav-page a:focus-visible,
+.nav-footer .nav-link:hover,
+.nav-footer .nav-link:focus-visible,
+.nav-footer a:hover,
+.nav-footer a:focus-visible {
+  color: $cape-red;
+}
+
 /* The top navbar is the only navigation; hide the duplicate sidebar & empty mobile secondary nav */
 #quarto-sidebar, #quarto-sidebar-glass, [data-bs-target="#quarto-sidebar"], .quarto-sidebar-toggle, .quarto-sidebar-toggle-node, .quarto-btn-toggle, .quarto-secondary-nav { display: none !important; }

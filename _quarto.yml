@@ -63,13 +63,15 @@ book:
             href: appendix-methods.qmd
           - text: "References"
             href: references.qmd
-          - text: "About the author"
+          - text: "About, License & Citation"
             href: about.qmd
   page-navigation: true
   downloads: [pdf, epub]
   page-footer:
     center:
-      - text: "<i class='bi bi-github'></i> GitHub repository"
+      - text: "<i class='bi bi-info-circle' aria-hidden='true'></i> About, License & Citation"
+        href: about.qmd
+      - text: "<i class='bi bi-github' aria-hidden='true'></i> GitHub repository"
         href: https://github.com/ccgoller/lsc170workbook
         aria-label: "GitHub repository"
   chapters:
