@@ -120,7 +120,9 @@ format:
       text: |
         <script src="scripts/workbook-progress.js"></script>
   pdf:
-    documentclass: scrbook
+    documentclass: book
+    pdf-engine: lualatex
+    pdf-standard: ua-2
     lang: en
     toc: true
     filters:

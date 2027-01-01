@@ -21,7 +21,7 @@ An interactive [Quarto](https://quarto.org) book for NC State's LSC 170 course, 
 
 ## Build
 
-Requires [Quarto](https://quarto.org/docs/get-started/) (with TinyTeX for PDF output).
+Requires [Quarto](https://quarto.org/docs/get-started/) 1.9 or later (with TinyTeX for PDF output) and the Roboto font (`fonts-roboto` on Debian/Ubuntu) for the PDFs.
 
 ```bash
 quarto preview          # live preview
@@ -35,7 +35,7 @@ Pushes to `main` build and publish the site to GitHub Pages via `.github/workflo
 
 ## Accessibility
 
-Figures include alt text, and the site offers coordinated light and dark themes, switchable from the navigation bar.
+Figures include alt text, and the site offers coordinated light and dark themes, switchable from the navigation bar. The PDFs are tagged for screen readers (headings, lists, tables, alt text, document title and language): the book PDF declares PDF/UA-2 and the per-page and per-section PDFs PDF/UA-1.
 
 ## License
 

@@ -2,3 +2,4 @@ _book/
 .quarto/
 /.luarc.json
 **/*.quarto_ipynb
+*-luamml-mathml.html

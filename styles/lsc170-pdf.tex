@@ -11,23 +11,63 @@
 \definecolor{lscgold}{HTML}{8A6410}
 \definecolor{lscyellow}{HTML}{E3B13B}
 \definecolor{lscgraybg}{HTML}{F4F5F7}
+\definecolor{lscredsoft}{HTML}{FBE9EA}
+\definecolor{lscyellowsoft}{HTML}{FDF6E2}
 
 \color{lscink}
-\addtokomafont{disposition}{\sffamily\bfseries}
-\addtokomafont{title}{\color{capered}}
-\addtokomafont{subtitle}{\color{charcoal}}
-\addtokomafont{author}{\color{charcoal}}
-\addtokomafont{chapter}{\color{capered}}
-\addtokomafont{section}{\color{charcoal}}
-\addtokomafont{subsection}{\color{capered}}
 
-\titlehead{%
-  \centering
-  \includegraphics[width=1.4in]{images/Microbial Superheroes course logo.png}\\[0.6em]
-  {\color{lscgold}\rule{0.55\textwidth}{2.5pt}}
+% Heading colors. The standard book class is used (not KOMA) because LaTeX's
+% PDF tagging only emits H1-H4 heading tags for the standard classes; headings
+% are restyled through \@startsection and hooks so tagging stays intact.
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}{2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries\color{charcoal}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries\color{capered}}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}{1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries\color{charcoal}}}
+% Chapters: tagged builds typeset headings from templates; untagged builds
+% still go through \@makechapterhead.
+\IfInstanceExistsTF{heading}{chapter}{%
+  \EditInstance{heading}{chapter}{heading-decls = \raggedright \parindent0pt \bfseries \huge \color{capered}}%
+}{%
+  \AddToHook{cmd/@makechapterhead/before}{\begingroup\color{capered}}%
+  \AddToHook{cmd/@makechapterhead/after}{\endgroup}%
+  \AddToHook{cmd/@makeschapterhead/before}{\begingroup\color{capered}}%
+  \AddToHook{cmd/@makeschapterhead/after}{\endgroup}%
 }
 
+% Title page: course logo and gold rule above a red title and gray subtitle
+\newcommand{\subtitle}[1]{\def\lsc@subtitle{#1}}
+\AtBeginDocument{%
+  \let\lsc@title\@title
+  \def\@title{%
+    \includegraphics[width=1.4in,alt={LSC 170: Microbial Superheroes course logo}]{images/Microbial Superheroes course logo.png}\par
+    \vspace{0.6em}%
+    {\color{lscgold}\rule{0.55\textwidth}{2.5pt}}\par
+    \vspace{1.2em}%
+    {\bfseries\color{capered}\lsc@title}%
+    \@ifundefined{lsc@subtitle}{}{\par\vspace{0.4em}{\large\color{charcoal}\lsc@subtitle\par}}}%
+  \let\lsc@author\@author
+  \def\@author{\color{charcoal}\lsc@author}%
+}
+\makeatother
+
 \AtBeginDocument{
+  % Replace Quarto's default blue/green callout colors with the course palette
+  \definecolor{quarto-callout-note-color}{HTML}{B8191F}
+  \definecolor{quarto-callout-note-color-frame}{HTML}{B8191F}
+  \definecolor{quarto-callout-important-color}{HTML}{B8191F}
+  \definecolor{quarto-callout-important-color-frame}{HTML}{B8191F}
+  \definecolor{quarto-callout-caution-color}{HTML}{B8191F}
+  \definecolor{quarto-callout-caution-color-frame}{HTML}{B8191F}
+  \definecolor{quarto-callout-tip-color}{HTML}{8A6410}
+  \definecolor{quarto-callout-tip-color-frame}{HTML}{8A6410}
+  \definecolor{quarto-callout-warning-color}{HTML}{8A6410}
+  \definecolor{quarto-callout-warning-color-frame}{HTML}{8A6410}
   \hypersetup{
     pdftitle={LSC 170: Microbial Superheroes -- Course Workbook},
     pdfauthor={Carlos C. Goller},
