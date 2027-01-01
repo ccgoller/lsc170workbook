@@ -133,7 +133,7 @@
   spacing: 0.9em,
 )
 
-#show raw: set text(font: ("Roboto Mono", "Menlo"), size: 9.2pt)
+#show raw: set text(font: ("Roboto Mono", "DejaVu Sans Mono"), size: 9.2pt)
 
 #show heading.where(level: 1): it => {
   v(0.55em)
@@ -171,6 +171,7 @@
 }
 
 #show table: set text(size: 9.5pt)
+#show table.cell: set par(justify: false)
 #set table(
   stroke: 0.6pt + lsc-gray-border,
   inset: 7pt,

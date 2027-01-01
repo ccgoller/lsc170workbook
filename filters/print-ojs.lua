@@ -28,6 +28,24 @@ local function strip_comments(text)
   return trim(table.concat(lines, "\n"))
 end
 
+-- Roboto has no U+2610 glyph, so draw the empty checkbox instead of relying
+-- on whichever fallback font the build machine happens to have.
+local function checkbox()
+  if quarto.doc.is_format("typst") then
+    return pandoc.RawInline("typst", '#box(width: 0.7em, height: 0.7em, stroke: 0.7pt + rgb("#24272B"))')
+  elseif quarto.doc.is_format("latex") then
+    return pandoc.RawInline("latex", "{\\setlength{\\fboxsep}{0pt}\\fbox{\\rule{0pt}{0.62em}\\hspace{0.62em}}}")
+  end
+  return pandoc.Str("☐")
+end
+
+function Str(el)
+  if el.text == "☐" then
+    return checkbox()
+  end
+  return nil
+end
+
 function CodeBlock(el)
   if not (el.classes:includes("ojs") or el.classes:includes("{ojs}")) then
     return nil
@@ -51,7 +69,7 @@ function CodeBlock(el)
   if fn == "checklist" and type(args[2]) == "table" then
     local items = {}
     for _, item in ipairs(args[2]) do
-      table.insert(items, { pandoc.Plain({ pandoc.Str("☐ " .. tostring(item)) }) })
+      table.insert(items, { pandoc.Plain({ checkbox(), pandoc.Space(), pandoc.Str(tostring(item)) }) })
     end
     return pandoc.BulletList(items)
   end
@@ -118,4 +136,97 @@ function RawInline(el)
     return {}
   end
   return nil
+end
+
+-- Quarto does not forward `fig-alt` to LaTeX for uncaptioned images, so tagged
+-- PDFs would announce the file name instead. Pandoc reads `alt` directly.
+function Image(el)
+  if not quarto.doc.is_format("latex") then
+    return nil
+  end
+  local alt = el.attributes["fig-alt"]
+  if alt and alt ~= "" and not el.attributes["alt"] then
+    el.attributes["alt"] = alt
+    return el
+  end
+  return nil
+end
+
+-- Typst sets math in a serif math font and gives equations no alt text (a
+-- PDF/UA failure). The workbook only uses math for chemical and strain
+-- notation such as $\text{Au}^{3+}$, so turn those into ordinary text.
+local math_symbols = { beta = "β", Delta = "Δ", rightarrow = " → " }
+
+local function math_to_inlines(src)
+  local out = {}
+  local pos = 1
+  local function group()
+    local body = src:match("^%b{}", pos)
+    if not body then
+      return nil
+    end
+    pos = pos + #body
+    return body:sub(2, -2)
+  end
+  while pos <= #src do
+    local rest = src:sub(pos)
+    local name = rest:match("^\\(%a+)")
+    local run
+    if rest:match("^%s") then
+      pos = pos + 1
+    elseif name == "text" then
+      pos = pos + 5
+      local body = group()
+      if not body or body:find("[\\{}$^_]") then
+        return nil
+      end
+      table.insert(out, pandoc.Str(body))
+    elseif name then
+      if not math_symbols[name] then
+        return nil
+      end
+      pos = pos + 1 + #name
+      table.insert(out, pandoc.Str(math_symbols[name]))
+    elseif rest:match("^%^") then
+      pos = pos + 1
+      local body = group()
+      if not body then
+        body = src:match("^[%w+-]", pos)
+        if not body then
+          return nil
+        end
+        pos = pos + 1
+      end
+      local inner = math_to_inlines(body)
+      if not inner then
+        return nil
+      end
+      for i, inl in ipairs(inner) do
+        if inl.t == "Emph" then
+          inner[i] = pandoc.Str(pandoc.utils.stringify(inl))
+        end
+      end
+      table.insert(out, pandoc.Superscript(inner))
+    else
+      run = rest:match("^%a+")
+      if run then
+        table.insert(out, pandoc.Emph({ pandoc.Str(run) }))
+      else
+        run = rest:match("^[%d+-]+")
+        if not run then
+          return nil
+        end
+        table.insert(out, pandoc.Str((run:gsub("-", "−"))))
+      end
+      pos = pos + #run
+    end
+  end
+  return out
+end
+
+function Math(el)
+  if el.mathtype ~= "InlineMath" or not quarto.doc.is_format("typst") then
+    return nil
+  end
+  return math_to_inlines(el.text)
 end
