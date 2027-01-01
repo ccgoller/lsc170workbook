@@ -1,0 +1,54 @@
+# Slides {.unnumbered}
+
+Every page of this workbook has a matching slide deck for class or review. The decks are built from the workbook text itself, so a slide always says what the page says, and they use the workbook's colors and components.
+
+You can also open the deck for the page you are reading with the **View Slides** button under the page title, and each slide links back to its workbook page.
+
+## Using the slides
+
+- Move with the **Right** and **Left** arrow keys or the **Space** bar, or use the arrows on screen.
+- Press **F** for full screen, **O** for an overview of all slides, and **M** for the slide menu.
+- In the module decks, knowledge checks give the same instant feedback as in the workbook, and to-do lists and notes are shared with the workbook when you use the same browser.
+- Long workbook sections continue over several slides, marked "(1 of 3)", "(2 of 3)" and so on.
+- To print a deck or save it as a PDF, add `?print-pdf` to the end of its address and print from your browser.
+
+## Getting started
+
+| Page | Slides |
+|---|---|
+| [Welcome, Microbial Superheroes](index.qmd) | [Welcome slides](slides/index.html) |
+| [Background on *Delftia*](background.qmd) | [Background slides](slides/background.html) |
+
+## Section 1: *Delftia* and malaria
+
+| Page | Slides |
+|---|---|
+| [Module 1: Introduction to the C.R.E.A.T.E. Method and *Delftia*](module-1.qmd) | [Module 1 slides](slides/module-1.html) |
+| [Module 2: Introduction to the Article](module-2.qmd) | [Module 2 slides](slides/module-2.html) |
+| [Module 3: Methods](module-3.qmd) | [Module 3 slides](slides/module-3.html) |
+| [Module 4: Figure Analysis I](module-4.qmd) | [Module 4 slides](slides/module-4.html) |
+| [Module 5: Figure Analysis II](module-5.qmd) | [Module 5 slides](slides/module-5.html) |
+| [Module 6: Discussion and Implications](module-6.qmd) | [Module 6 slides](slides/module-6.html) |
+| [Module 7: Next Experiment Panel and Grant Proposal](module-7.qmd) | [Module 7 slides](slides/module-7.html) |
+
+## Section 2: Sand flies and *Leishmania*
+
+| Page | Slides |
+|---|---|
+| [Section 2 overview](sandfly-intro.qmd) | [Section 2 overview slides](slides/sandfly-intro.html) |
+| [Sand Fly Module 1: Getting Started](sandfly-module-1.qmd) | [Sand Fly Module 1 slides](slides/sandfly-module-1.html) |
+| [Sand Fly Module 2: Introduction to the Article](sandfly-module-2.qmd) | [Sand Fly Module 2 slides](slides/sandfly-module-2.html) |
+| [Sand Fly Module 3: Methods](sandfly-module-3.qmd) | [Sand Fly Module 3 slides](slides/sandfly-module-3.html) |
+| [Sand Fly Module 4: Figure Analysis I](sandfly-module-4.qmd) | [Sand Fly Module 4 slides](slides/sandfly-module-4.html) |
+| [Sand Fly Module 5: Figure Analysis II](sandfly-module-5.qmd) | [Sand Fly Module 5 slides](slides/sandfly-module-5.html) |
+| [Sand Fly Module 6: Discussion and Implications](sandfly-module-6.qmd) | [Sand Fly Module 6 slides](slides/sandfly-module-6.html) |
+| [Sand Fly Module 7: Next Experiment Panel and Grant Proposal](sandfly-module-7.qmd) | [Sand Fly Module 7 slides](slides/sandfly-module-7.html) |
+
+## Reference pages
+
+| Page | Slides |
+|---|---|
+| [Knowledge Checks](knowledge-checks.qmd) | [Knowledge Checks slides](slides/knowledge-checks.html) |
+| [Appendix A: Methods and Techniques](appendix-methods.qmd) | [Appendix A slides](slides/appendix-methods.html) |
+| [References](references.qmd) | [References slides](slides/references.html) |
+| [About, License & Citation](about.qmd) | [About slides](slides/about.html) |
