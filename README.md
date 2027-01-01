@@ -1,8 +1,42 @@
-# LSC 170 Workbook
+# LSC 170: Microbial Superheroes — Course Workbook
 
-Interactive Quarto book for LSC 170: Microbial Superheroes.
+[![Deploy](https://github.com/ccgoller/lsc170workbook/actions/workflows/jekyll.yml/badge.svg)](https://github.com/ccgoller/lsc170workbook/actions/workflows/jekyll.yml)
+[![License](https://img.shields.io/badge/license-CC0%201.0-blue)](LICENSE)
 
-Build: `quarto render` (preview: `quarto preview`).
+An interactive [Quarto](https://quarto.org) book for NC State's LSC 170 course, guiding students through primary literature on *Delftia* and two case studies: malaria and sand flies (leishmaniasis).
 
-The shared course logo is `images/Microbial Superheroes course logo.png`. The site provides
-coordinated light and dark themes, which can be switched from the navigation bar.
+**Live workbook:** <https://ccgoller.github.io/lsc170workbook/>
+
+## Contents
+
+| Path | Description |
+|------|-------------|
+| `index.qmd`, `about.qmd`, `background.qmd` | Home, author info, and *Delftia* background |
+| `module-1…7.qmd` | Section 1: Malaria |
+| `sandfly-intro.qmd`, `sandfly-module-1…7.qmd` | Section 2: Sand flies |
+| `knowledge-checks.qmd`, `appendix-methods.qmd`, `references.qmd` | Assessments, methods, bibliography (`references.bib`) |
+| `styles*.scss`, `styles/` | Light/dark themes and PDF templates |
+| `scripts/` | Interactive JavaScript and PDF build script |
+| `filters/` | Quarto Lua filters |
+
+## Build
+
+Requires [Quarto](https://quarto.org/docs/get-started/) (with TinyTeX for PDF output).
+
+```bash
+quarto preview          # live preview
+quarto render           # build site into _book/
+python scripts/build_pdfs.py   # optional: per-page and per-section PDFs
+```
+
+## Deployment
+
+Pushes to `main` build and publish the site to GitHub Pages via `.github/workflows/jekyll.yml`.
+
+## Accessibility
+
+Figures include alt text, and the site offers coordinated light and dark themes, switchable from the navigation bar.
+
+## License
+
+Released under [CC0 1.0 Universal](LICENSE).
