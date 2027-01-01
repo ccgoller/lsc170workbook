@@ -61,6 +61,8 @@ book:
         menu:
           - text: "A: Methods and techniques"
             href: appendix-methods.qmd
+          - text: "Slides for every page"
+            href: slides.qmd
           - text: "References"
             href: references.qmd
           - text: "About, License & Citation"
@@ -97,6 +99,7 @@ book:
         - sandfly-module-6.qmd
         - sandfly-module-7.qmd
     - knowledge-checks.qmd
+    - slides.qmd
     - about.qmd
   appendices:
     - appendix-methods.qmd

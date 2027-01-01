@@ -17,6 +17,7 @@ PAGES = [
     "about.qmd",
     "background.qmd",
     "knowledge-checks.qmd",
+    "slides.qmd",
     "module-1.qmd",
     "module-2.qmd",
     "module-3.qmd",

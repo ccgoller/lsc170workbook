@@ -1,8 +1,10 @@
 -- Convert OJS interactive calls and <details>/<summary> hints into clean
 -- printable blocks for non-HTML outputs (PDF/Typst, LaTeX, EPUB).
--- HTML output is left completely untouched.
+-- HTML output is left completely untouched; slide decks (RevealJS) only use
+-- the math-to-text conversion at the end of this file.
 
-if quarto.doc.is_format("html") then
+local is_slides = quarto.doc.is_format("revealjs")
+if quarto.doc.is_format("html") and not is_slides then
   return {}
 end
 
@@ -138,6 +140,16 @@ function RawInline(el)
   return nil
 end
 
+-- The slide decks are only published on the web, so point the links on the
+-- Slides page at the live site in PDF and EPUB.
+function Link(el)
+  if el.target:match("^slides/[%w-]+%.html") then
+    el.target = "https://ccgoller.github.io/lsc170workbook/" .. el.target
+    return el
+  end
+  return nil
+end
+
 -- Quarto does not forward `fig-alt` to LaTeX for uncaptioned images, so tagged
 -- PDFs would announce the file name instead. Pandoc reads `alt` directly.
 function Image(el)
@@ -153,8 +165,9 @@ function Image(el)
 end
 
 -- Typst sets math in a serif math font and gives equations no alt text (a
--- PDF/UA failure). The workbook only uses math for chemical and strain
--- notation such as $\text{Au}^{3+}$, so turn those into ordinary text.
+-- PDF/UA failure), and slides would need MathJax from a CDN. The workbook
+-- only uses math for chemical and strain notation such as
+-- $\text{Au}^{3+}$, so turn those into ordinary text.
 local math_symbols = { beta = "β", Delta = "Δ", rightarrow = " → " }
 
 local function math_to_inlines(src)
@@ -225,8 +238,12 @@ local function math_to_inlines(src)
 end
 
 function Math(el)
-  if el.mathtype ~= "InlineMath" or not quarto.doc.is_format("typst") then
+  if el.mathtype ~= "InlineMath" or not (is_slides or quarto.doc.is_format("typst")) then
     return nil
   end
   return math_to_inlines(el.text)
+end
+
+if is_slides then
+  return { { Math = Math } }
 end

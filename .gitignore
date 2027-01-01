@@ -3,3 +3,4 @@ _book/
 /.luarc.json
 **/*.quarto_ipynb
 *-luamml-mathml.html
+__pycache__/

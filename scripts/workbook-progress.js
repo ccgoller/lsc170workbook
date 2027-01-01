@@ -1,4 +1,4 @@
-/* Site-wide Reading Progress Bar, PDF Labels, Active Nav, Mobile Menu/TOC & Table A11y */
+/* Site-wide Reading Progress Bar, PDF & Slide Links, Active Nav, Mobile Menu/TOC & Table A11y */
 (function () {
   'use strict';
 
@@ -22,6 +22,8 @@
       file: file,
       stem: stem,
       pagePdf: 'pdfs/' + stem + '.pdf',
+      // every page has a slide deck except the page that lists the decks
+      slides: stem === 'slides' ? null : 'slides/' + stem + '.html',
       sectionPdf: sectionPdf,
       sectionLabel: sectionLabel
     };
@@ -95,12 +97,20 @@
   function initPdfLinks() {
     var info = getPageInfo();
 
-    // 1. Add per-page and per-section PDF links to the page header
+    // 1. Add slide deck, per-page PDF and per-section PDF links to the page header
     var header = document.getElementById('title-block-header');
     if (header && !document.getElementById('lsc-pdf-actions')) {
       var wrap = document.createElement('div');
       wrap.id = 'lsc-pdf-actions';
       wrap.className = 'lsc-pdf-actions';
+
+      if (info.slides) {
+        var slidesLink = document.createElement('a');
+        slidesLink.className = 'lsc-pdf-btn';
+        slidesLink.href = info.slides;
+        slidesLink.innerHTML = '<i class="bi bi-easel" aria-hidden="true"></i> View Slides';
+        wrap.appendChild(slidesLink);
+      }
 
       var pageLink = document.createElement('a');
       pageLink.className = 'lsc-pdf-btn';
@@ -149,6 +159,14 @@
             '<a class="dropdown-item quarto-navbar-tools-item" href="' + info.sectionPdf + '" download>' +
             '<i class="bi bi-journal-arrow-down pe-1" aria-hidden="true"></i>Download ' + info.sectionLabel + '</a>';
           menu.insertBefore(liSec, liPage.nextSibling);
+        }
+
+        if (info.slides) {
+          var liSlides = document.createElement('li');
+          liSlides.innerHTML =
+            '<a class="dropdown-item quarto-navbar-tools-item" href="' + info.slides + '">' +
+            '<i class="bi bi-easel pe-1" aria-hidden="true"></i>View Slides for This Page</a>';
+          menu.insertBefore(liSlides, menu.firstChild);
         }
       }
     }
